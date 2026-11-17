@@ -1,0 +1,27 @@
+D:\[GameFaculdade]\Tortuguita Saga\Tortuguita Saga\bin\Debug\Tortuguita Saga.exe.config
+D:\[GameFaculdade]\Tortuguita Saga\Tortuguita Saga\bin\Debug\Tortuguita Saga.exe
+D:\[GameFaculdade]\Tortuguita Saga\Tortuguita Saga\bin\Debug\Tortuguita Saga.pdb
+D:\[GameFaculdade]\Tortuguita Saga\Tortuguita Saga\obj\Debug\Tortuguita Saga.csproj.AssemblyReference.cache
+D:\[GameFaculdade]\Tortuguita Saga\Tortuguita Saga\obj\Debug\Tortuguita_Saga.Form1.resources
+D:\[GameFaculdade]\Tortuguita Saga\Tortuguita Saga\obj\Debug\Tortuguita_Saga.Properties.Resources.resources
+D:\[GameFaculdade]\Tortuguita Saga\Tortuguita Saga\obj\Debug\Tortuguita Saga.csproj.GenerateResource.cache
+D:\[GameFaculdade]\Tortuguita Saga\Tortuguita Saga\obj\Debug\Tortuguita Saga.csproj.CoreCompileInputs.cache
+D:\[GameFaculdade]\Tortuguita Saga\Tortuguita Saga\obj\Debug\Tortuguita Saga.exe
+D:\[GameFaculdade]\Tortuguita Saga\Tortuguita Saga\obj\Debug\Tortuguita Saga.pdb
+D:\[GameFaculdade]\Tortuguita Saga\Tortuguita Saga\bin\Debug\Assets\Enemys\7Belo\7beloBoss.png
+D:\[GameFaculdade]\Tortuguita Saga\Tortuguita Saga\bin\Debug\Assets\Enemys\7Belo\7belo2.png
+D:\[GameFaculdade]\Tortuguita Saga\Tortuguita Saga\bin\Debug\Assets\Enemys\7Belo\7belo1.png
+D:\[GameFaculdade]\Tortuguita Saga\Tortuguita Saga\bin\Debug\Assets\Enemys\Block\blockBoss.png
+D:\[GameFaculdade]\Tortuguita Saga\Tortuguita Saga\bin\Debug\Assets\Enemys\Block\block2.png
+D:\[GameFaculdade]\Tortuguita Saga\Tortuguita Saga\bin\Debug\Assets\Enemys\Block\block1.png
+D:\[GameFaculdade]\Tortuguita Saga\Tortuguita Saga\bin\Debug\Assets\Enemys\Bonobon\bonobonBoss.png
+D:\[GameFaculdade]\Tortuguita Saga\Tortuguita Saga\bin\Debug\Assets\Enemys\Bonobon\bonobon2.png
+D:\[GameFaculdade]\Tortuguita Saga\Tortuguita Saga\bin\Debug\Assets\Enemys\Bonobon\bonobon1.png
+D:\[GameFaculdade]\Tortuguita Saga\Tortuguita Saga\bin\Debug\Assets\Map\Arenas\7beloAren.png
+D:\[GameFaculdade]\Tortuguita Saga\Tortuguita Saga\bin\Debug\Assets\Map\Arenas\blockAren.png
+D:\[GameFaculdade]\Tortuguita Saga\Tortuguita Saga\bin\Debug\Assets\Map\Arenas\bonobonAren.png
+D:\[GameFaculdade]\Tortuguita Saga\Tortuguita Saga\bin\Debug\Assets\Map\MapaTort.png
+D:\[GameFaculdade]\Tortuguita Saga\Tortuguita Saga\bin\Debug\Assets\Map\Barriers\7BeloBarreira.png
+D:\[GameFaculdade]\Tortuguita Saga\Tortuguita Saga\bin\Debug\Assets\Map\Barriers\bonobonBarreira.png
+D:\[GameFaculdade]\Tortuguita Saga\Tortuguita Saga\bin\Debug\Assets\Map\Barriers\blockBarreira.png
+D:\[GameFaculdade]\Tortuguita Saga\Tortuguita Saga\bin\Debug\Assets\Player\playerTartur.png
