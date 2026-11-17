@@ -17,7 +17,7 @@ namespace Tortuguita_Saga
         private Image block2;
         private Image blockBoss;
 
-        private Point posBlock1 = new Point(70, 16);
+        private Point posBlock1 = new Point(700, 16);
         private Point posBlock2 = new Point(850, 160);
         private Point posBlockBoss = new Point(980, 100);
 
