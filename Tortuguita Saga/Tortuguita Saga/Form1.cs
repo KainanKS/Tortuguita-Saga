@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.IO;
-using System.Runtime.ConstrainedExecution;
 using System.Windows.Forms;
 
 namespace Tortuguita_Saga
@@ -18,10 +17,9 @@ namespace Tortuguita_Saga
         private Image block2;
         private Image blockBoss;
 
-        private Point posBlock1 = new Point(700, 16);
+        private Point posBlock1 = new Point(700, 160);
         private Point posBlock2 = new Point(850, 160);
         private Point posBlockBoss = new Point(980, 100);
-
 
         // =====================================
         // BON O BON - MEDIUM
@@ -35,7 +33,6 @@ namespace Tortuguita_Saga
         private Point posBonobon2 = new Point(965, 450);
         private Point posBonobonBoss = new Point(850, 470);
 
-
         // =====================================
         // 7 BELO - HARD
         // =====================================
@@ -47,7 +44,6 @@ namespace Tortuguita_Saga
         private Point posBelo1 = new Point(715, 570);
         private Point posBelo2 = new Point(630, 570);
         private Point posBeloBoss = new Point(495, 515);
-
 
         // =====================================
         // ARENAS DOS BOSSES
@@ -61,7 +57,6 @@ namespace Tortuguita_Saga
         private Point posArenaBonobon = new Point(800, 450);
         private Point posArenaBelo = new Point(447, 500);
 
-
         // =====================================
         // BARREIRAS
         // =====================================
@@ -70,20 +65,13 @@ namespace Tortuguita_Saga
         private Image barreiraBonobon;
         private Image barreira7Belo;
 
-        private Rectangle posBarreiraBlock =
-            new Rectangle(952, 260, 64, 64);
-
-        private Rectangle posBarreiraBonobon =
-            new Rectangle(730, 560, 100, 100);
-
-        private Rectangle posBarreira7Belo =
-            new Rectangle(350, 550, 100, 100);
-
+        private Rectangle posBarreiraBlock = new Rectangle(952, 260, 64, 64);
+        private Rectangle posBarreiraBonobon = new Rectangle(730, 560, 100, 100);
+        private Rectangle posBarreira7Belo = new Rectangle(350, 550, 100, 100);
 
         // =====================================
         // CONTROLE DE DERROTA DOS BOSSES
         // =====================================
-
 
         private bool bossBlockDerrotado = false;
         private bool bossBonobonDerrotado = false;
@@ -101,86 +89,78 @@ namespace Tortuguita_Saga
         private bool belo2Derrotado = false;
         private bool beloBossDerrotado = false;
 
-
         // =====================================
         // PERSONAGEM
         // =====================================
 
         private Image playerSheet;
-
         private Timer timerMovimento;
-
-        // Posição dos pés do personagem
         private PointF posJogador;
-
-        // Velocidade do personagem
         private float velocidadeJogador = 2.2f;
 
-        // Direção da animação:
-        // 0 = frente
-        // 1 = esquerda
-        // 2 = direita
-        // 3 = costas
-
+        // 0 = frente, 1 = esquerda, 2 = direita, 3 = costas
         private int linhaAnimacao = 0;
-
-        // Quadro atual da animação
         private int quadroAnimacao = 0;
-
         private int contadorAnimacao = 0;
 
-        // Caminho automático passando pelos três grupos de inimigos.
-        // Os pontos de parada são: Block 1, Block 2, Boss Block,
-        // Bon o Bon 1, Bon o Bon 2, Boss Bon o Bon,
-        // 7Belo 1, 7Belo 2 e Boss 7Belo.
+        private int[] direcaoParadas =
+        {
+            2, // Block 1
+            2, // Block 2
+            3, // Boss Block
+            0, // Bon o Bon 1
+            0, // Bon o Bon 2
+            3, // Boss Bon o Bon
+            1, // 7Belo 1
+            1, // 7Belo 2
+            3  // Boss 7Belo
+        };
+
         private PointF[] caminhoJogador =
         {
             new PointF(390, 315),
             new PointF(470, 315),
             new PointF(550, 300),
             new PointF(610, 270),
-            new PointF(650, 220),  // Block 1
+            new PointF(650, 220),
             new PointF(720, 220),
-            new PointF(800, 220),  // Block 2
-            new PointF(930, 240),
-            new PointF(930, 350),
-            new PointF(984, 350),  // Frente da escada do Boss Block
-            new PointF(1040, 350),
-            new PointF(1040, 335),
-            new PointF(1020, 335), // Bon o Bon 1
-            new PointF(1020, 430),
-            new PointF(1020, 470), // Bon o Bon 2
-            new PointF(980, 520),
-            new PointF(900, 620),
-            new PointF(850, 650), // Frente da arena do Boss Bon o Bon
-            new PointF(800, 680),
-            new PointF(715, 650),
-            new PointF(715, 625), // 7Belo 1
-            new PointF(630, 650),
-            new PointF(630, 625), // 7Belo 2
-            new PointF(550, 650),
-            new PointF(500, 680),
-            new PointF(495, 680)  // Frente da arena do Boss 7Belo
+            new PointF(820, 220),
+            new PointF(1013, 210),
+            new PointF(1013, 210),
+            new PointF(1013, 210),
+            new PointF(990, 335),
+            new PointF(990, 335),
+            new PointF(990, 335),
+            new PointF(990, 457),
+            new PointF(990, 457),
+            new PointF(954, 577),
+            new PointF(954, 577),
+            new PointF(877, 577),
+            new PointF(800, 631),
+            new PointF(800, 631),
+            new PointF(800, 631),
+            new PointF(698, 631),
+            new PointF(698, 631),
+            new PointF(526, 631),
+            new PointF(526, 631),
+            new PointF(526, 631)
         };
 
-        // Índices dos pontos em que o personagem deve parar para batalhar.
         private int[] pontosDeParada = { 4, 6, 9, 12, 14, 17, 20, 22, 25 };
         private int paradaAtual = 0;
         private int indiceDestino = 1;
         private bool batalhaIniciada = false;
-
-
 
         // =====================================
         // SISTEMA DE BATALHA E BANCO DE PERGUNTAS
         // =====================================
 
         private int vidasJogador = 3;
-        private int pontuacao = 0;  
+        private int pontuacao = 0;
         private int perguntaAtual = 0;
         private int acertosBatalha = 0;
 
-        // 0 = Block (fácil), 1 = Bon o Bon (médio), 2 = 7Belo (difícil)
+        // 0 = Block, 1 = Bon o Bon, 2 = 7Belo
         private int grupoAtual = 0;
 
         // 0 = primeiro monstrinho, 1 = segundo monstrinho, 2 = Boss
@@ -195,7 +175,7 @@ namespace Tortuguita_Saga
             public int RespostaCorreta;
             public string Dica;
 
-            public Pergunta(string enunciado, string[] alternativas, int respostaCorreta, string dica = "" )
+            public Pergunta(string enunciado, string[] alternativas, int respostaCorreta, string dica = "")
             {
                 Enunciado = enunciado;
                 Alternativas = alternativas;
@@ -204,14 +184,26 @@ namespace Tortuguita_Saga
             }
         }
 
+        private class RegistroRanking
+        {
+            public string Nickname;
+            public int XP;
+
+            public RegistroRanking(string nickname, int xp)
+            {
+                Nickname = nickname;
+                XP = xp;
+            }
+        }
+
         // BLOCK - FÁCIL
         private List<Pergunta> bancoPerguntasBlock = new List<Pergunta>
         {
-            new Pergunta("Qual linha de chocolates da Arcor ficou conhecida por um divertido 'ritual' na hora de consumir o produto?", new string[] { "7Belo", "Tortuguita", "Bon o Bon", "Triunfo" }, 1, 
+            new Pergunta("Qual linha de chocolates da Arcor ficou conhecida por um divertido 'ritual' na hora de consumir o produto?", new string[] { "7Belo", "Tortuguita", "Bon o Bon", "Triunfo" }, 1,
                 "Pense na marca ligada a um personagem animal e a uma brincadeira na hora de comer, não só ao sabor."),
-            new Pergunta("De que país vem a Arcor?", new string[] { "Chile", "Argentina", "Itália", "Suíça" }, 1, 
+            new Pergunta("De que país vem a Arcor?", new string[] { "Chile", "Argentina", "Itália", "Suíça" }, 1,
                 "É o vizinho do Brasil famoso por tango, mate e alfajor."),
-            new Pergunta("Qual marca da Arcor sabe contar até 7?", new string[] { "Bon o Bon", "Tortuguita", "Poosh", "7Belo" }, 3, 
+            new Pergunta("Qual marca da Arcor sabe contar até 7?", new string[] { "Bon o Bon", "Tortuguita", "Poosh", "7Belo" }, 3,
                 "O nome da marca já carrega um número."),
             new Pergunta("Qual marca da Arcor é ideal para estourar bola de chiclete na cara do amigo?", new string[] { "Triunfo", "Amor", "Butter Toffees", "Poosh" }, 3,
                 "Pense em chiclete: só uma marca da lista é de goma de mascar"),
@@ -226,7 +218,7 @@ namespace Tortuguita_Saga
             new Pergunta("Qual bombom da Arcor é um abraço em forma de doce: wafer crocante, recheio cremoso e chocolate por fora?", new string[] { "Bon o Bon", "Poosh", "Mogul", "7Belo" }, 0,
                 "O nome brinca com a palavra 'bom', dita duas vezes. Wafer, recheio e chocolate: é o bombom clássico da marca."),
             new Pergunta("Qual é o nome da marca de biscoitos da Arcor?", new string[] { "Tortuguita", "Triunfo", "Poosh", "7Belo" }, 1,
-                "É uma marca bastante conhecida no corredor de biscoitos dos supermercados."),
+                "É uma marca bastante conhecida no corredor de biscoitos dos supermercados.")
         };
 
         // BON O BON - MÉDIO
@@ -251,7 +243,7 @@ namespace Tortuguita_Saga
             new Pergunta("Qual sabor de 7Belo existe de verdade?", new string[] { "Framboesa", "Brócolis", "Sardinha", "Cebola" }, 0,
                 "É um sabor de fruta vermelha, parecido com morango, comum em doces. Elimine os sabores salgados."),
             new Pergunta("A 7Belo é uma bala de que tipo?", new string[] { "Mastigável", "Líquida", "Feita de ferro", "Que vira fumaça" }, 0,
-                "Pense na textura: uma bala que você mastiga. Líquida, de ferro e de fumaça não fazem sentido para bala."),
+                "Pense na textura: uma bala que você mastiga. Líquida, de ferro e de fumaça não fazem sentido para bala.")
         };
 
         // 7BELO - DIFÍCIL
@@ -259,15 +251,15 @@ namespace Tortuguita_Saga
         {
             new Pergunta("Em que ano a Arcor iniciou suas atividades no Brasil?", new string[] { "1971", "1981", "1984", "1993" }, 1,
                 "Foi nos anos 80, bem no começo da década. Entre as opções, duas são dessa época: pense na mais próxima do início."),
-            new Pergunta("A Arcor está presente em cerca de quantos países?", new string[] {"Só 3", "12", "Cerca de 120", "Só 1" }, 2,
+            new Pergunta("A Arcor está presente em cerca de quantos países?", new string[] { "Só 3", "12", "Cerca de 120", "Só 1" }, 2,
                 "Ela é multinacional de grande porte. Elimine os extremos."),
             new Pergunta("Qual destas marcas NÃO pertence à Arcor?", new string[] { "Bon o Bon", "Poosh", "7Belo", "Nutella" }, 3,
                 "Uma das marcas é de uma multinacional italiana famosa por um creme de avelã."),
             new Pergunta("Qual dessas marcas a Arcor comprou da Nestlé?", new string[] { "Kit Kat", "Poosh", "Bis", "Sonho de Valsa" }, 1,
                 "Entre as opções, três são chocolates muito conhecidos. A Arcor é forte em guloseimas, então pense em goma de mascar."),
-            new Pergunta("Em qual cidade paulista fica a fábrica de chocolates da Arcor?", new string[] {  "Gramado", "Bragança Paulista", "Fortaleza", "Manaus"}, 1,
+            new Pergunta("Em qual cidade paulista fica a fábrica de chocolates da Arcor?", new string[] { "Gramado", "Bragança Paulista", "Fortaleza", "Manaus" }, 1,
                 "Só uma das opções fica em São Paulo. As outras ficam no Sul, no Nordeste e no Norte do país."),
-            new Pergunta("Em que ano a Arcor foi fundada?", new string[] { "1851", "2021", "2001", "1951"}, 3,
+            new Pergunta("Em que ano a Arcor foi fundada?", new string[] { "1851", "2021", "2001", "1951" }, 3,
                 "Foi em meados do século XX, depois da Segunda Guerra Mundial."),
             new Pergunta("Em qual cidade nasceu a Arcor?", new string[] { "Arroyito", "Buenos Aires", "Rosário", "Mendoza" }, 0,
                 "Não é a capital nem uma grande cidade: é um município pequeno da província de Córdoba, na Argentina."),
@@ -276,11 +268,25 @@ namespace Tortuguita_Saga
             new Pergunta("Qual é o nome da linha de Mogul que chegou ao Brasil?", new string[] { "Mogul 180", "Mogul 360", "Mogul 90", "Mogul 1000" }, 1,
                 "O número no nome lembra um giro completo, em graus."),
             new Pergunta("As gominhas Mogul 360 chamam atenção por serem...?", new string[] { "Quadradas e invisíveis", "Gigantes como pneus", "Capazes de cantar quando mordidas", "Translúcidas e em 3D" }, 3,
-                "A linha '360' sugere uma gominha que dá para ver por todos os lados"),
+                "A linha '360' sugere uma gominha que dá para ver por todos os lados.")
         };
 
         private List<Pergunta> perguntasSelecionadas = new List<Pergunta>();
 
+        // Mantém as perguntas restantes do grupo atual para não repetir
+        // perguntas entre os inimigos do mesmo nível.
+        private List<Pergunta> perguntasDisponiveisGrupo;
+
+        // =====================================
+        // MENU, NICKNAME E RANKING
+        // =====================================
+
+        private Panel painelMenu;
+        private Panel painelNickname;
+        private TextBox txtNickname;
+        private string nicknameJogador = "";
+        private string caminhoRanking;
+        private bool rankingSalvo = false;
 
         // =====================================
         // PAINEL DE BATALHA
@@ -295,7 +301,6 @@ namespace Tortuguita_Saga
         private Button[] botoesRespostas = new Button[4];
         private Button btnDica;
 
-
         // =====================================
         // CONSTRUTOR
         // =====================================
@@ -307,123 +312,59 @@ namespace Tortuguita_Saga
             this.ClientSize = new Size(1200, 800);
             this.StartPosition = FormStartPosition.CenterScreen;
 
-            // Configuração do mapa
             pictureBoxMapa.Dock = DockStyle.Fill;
             pictureBoxMapa.SizeMode = PictureBoxSizeMode.StretchImage;
 
+            this.Text = "Tortuguita Saga";
+            pictureBoxMapa.Cursor = Cursors.Default;
 
             // =====================================
             // CARREGAR INIMIGOS
             // =====================================
 
-            string pasta = Path.Combine(
-                Application.StartupPath,
-                "Assets",
-                "Enemys"
-            );
-
-
-            // BLOCK
+            string pasta = Path.Combine(Application.StartupPath, "Assets", "Enemys");
 
             string pastaBlock = Path.Combine(pasta, "Block");
-
-            block1 = Image.FromFile(
-                Path.Combine(pastaBlock, "block1.png"));
-
-            block2 = Image.FromFile(
-                Path.Combine(pastaBlock, "block2.png"));
-
-            blockBoss = Image.FromFile(
-                Path.Combine(pastaBlock, "blockBoss.png"));
-
-
-            // BON O BON
+            block1 = Image.FromFile(Path.Combine(pastaBlock, "block1.png"));
+            block2 = Image.FromFile(Path.Combine(pastaBlock, "block2.png"));
+            blockBoss = Image.FromFile(Path.Combine(pastaBlock, "blockBoss.png"));
 
             string pastaBonobon = Path.Combine(pasta, "Bonobon");
-
-            bonobon1 = Image.FromFile(
-                Path.Combine(pastaBonobon, "bonobon1.png"));
-
-            bonobon2 = Image.FromFile(
-                Path.Combine(pastaBonobon, "bonobon2.png"));
-
-            bonobonBoss = Image.FromFile(
-                Path.Combine(pastaBonobon, "bonobonBoss.png"));
-
-
-            // 7 BELO
+            bonobon1 = Image.FromFile(Path.Combine(pastaBonobon, "bonobon1.png"));
+            bonobon2 = Image.FromFile(Path.Combine(pastaBonobon, "bonobon2.png"));
+            bonobonBoss = Image.FromFile(Path.Combine(pastaBonobon, "bonobonBoss.png"));
 
             string pastaBelo = Path.Combine(pasta, "7Belo");
-
-            belo1 = Image.FromFile(
-                Path.Combine(pastaBelo, "7belo1.png"));
-
-            belo2 = Image.FromFile(
-                Path.Combine(pastaBelo, "7belo2.png"));
-
-            beloBoss = Image.FromFile(
-                Path.Combine(pastaBelo, "7beloBoss.png"));
-
+            belo1 = Image.FromFile(Path.Combine(pastaBelo, "7belo1.png"));
+            belo2 = Image.FromFile(Path.Combine(pastaBelo, "7belo2.png"));
+            beloBoss = Image.FromFile(Path.Combine(pastaBelo, "7beloBoss.png"));
 
             // =====================================
             // CARREGAR ARENAS
             // =====================================
 
-            string pastaArenas = Path.Combine(
-                Application.StartupPath,
-                "Assets",
-                "Map",
-                "Arenas"
-            );
-
-            arenaBlock = Image.FromFile(
-                Path.Combine(pastaArenas, "blockAren.png"));
-
-            arenaBonobon = Image.FromFile(
-                Path.Combine(pastaArenas, "bonobonAren.png"));
-
-            arenaBelo = Image.FromFile(
-                Path.Combine(pastaArenas, "7beloAren.png"));
-
+            string pastaArenas = Path.Combine(Application.StartupPath, "Assets", "Map", "Arenas");
+            arenaBlock = Image.FromFile(Path.Combine(pastaArenas, "blockAren.png"));
+            arenaBonobon = Image.FromFile(Path.Combine(pastaArenas, "bonobonAren.png"));
+            arenaBelo = Image.FromFile(Path.Combine(pastaArenas, "7beloAren.png"));
 
             // =====================================
             // CARREGAR BARREIRAS
             // =====================================
 
-            string pastaBarreiras = Path.Combine(
-                Application.StartupPath,
-                "Assets",
-                "Map",
-                "Barriers"
-            );
-
-            barreiraBlock = Image.FromFile(
-                Path.Combine(pastaBarreiras, "blockBarreira.png"));
-
-            barreiraBonobon = Image.FromFile(
-                Path.Combine(pastaBarreiras, "bonobonBarreira.png"));
-
-            barreira7Belo = Image.FromFile(
-                Path.Combine(pastaBarreiras, "7BeloBarreira.png"));
-
+            string pastaBarreiras = Path.Combine(Application.StartupPath, "Assets", "Map", "Barriers");
+            barreiraBlock = Image.FromFile(Path.Combine(pastaBarreiras, "blockBarreira.png"));
+            barreiraBonobon = Image.FromFile(Path.Combine(pastaBarreiras, "bonobonBarreira.png"));
+            barreira7Belo = Image.FromFile(Path.Combine(pastaBarreiras, "7BeloBarreira.png"));
 
             // =====================================
             // CARREGAR PERSONAGEM
             // =====================================
 
-            string pastaPlayer = Path.Combine(
-                Application.StartupPath,
-                "Assets",
-                "Player"
-            );
+            string pastaPlayer = Path.Combine(Application.StartupPath, "Assets", "Player");
+            playerSheet = Image.FromFile(Path.Combine(pastaPlayer, "playerTartur.png"));
 
-            playerSheet = Image.FromFile(
-                Path.Combine(pastaPlayer, "playerTartur.png")
-            );
-
-            // Posição inicial
             posJogador = caminhoJogador[0];
-
 
             // =====================================
             // CRIAR PAINEL DE BATALHA
@@ -431,27 +372,233 @@ namespace Tortuguita_Saga
 
             CriarPainelBatalha();
 
-
             // =====================================
             // DESENHAR ELEMENTOS
             // =====================================
 
             pictureBoxMapa.Paint += DesenharInimigos;
 
-
             // =====================================
             // TIMER DO PERSONAGEM
             // =====================================
 
             timerMovimento = new Timer();
-
             timerMovimento.Interval = 30;
-
             timerMovimento.Tick += MoverJogador;
 
-            timerMovimento.Start();
+            // O timer só será iniciado depois de informar o nickname.
+            caminhoRanking = Path.Combine(Application.StartupPath, "ranking.txt");
+
+            pictureBoxMapa.Visible = false;
+
+            CriarMenuInicial();
+            CriarPainelNickname();
         }
 
+        // =====================================
+        // MENU INICIAL
+        // =====================================
+
+        private void CriarMenuInicial()
+        {
+            painelMenu = new Panel();
+            painelMenu.Dock = DockStyle.Fill;
+            painelMenu.BackColor = Color.FromArgb(25, 25, 45);
+
+            Label titulo = new Label();
+            titulo.Text = "TORTUGUITA SAGA";
+            titulo.ForeColor = Color.Gold;
+            titulo.Font = new Font("Arial", 30, FontStyle.Bold);
+            titulo.TextAlign = ContentAlignment.MiddleCenter;
+            titulo.Size = new Size(600, 70);
+            titulo.Location = new Point(300, 180);
+
+            Button btnStart = new Button();
+            btnStart.ForeColor = Color.White;
+            btnStart.Text = "START";
+            btnStart.Font = new Font("Arial", 16, FontStyle.Bold);
+            btnStart.Size = new Size(220, 55);
+            btnStart.Location = new Point(490, 300);
+            btnStart.Click += (sender, e) =>
+            {
+                painelMenu.Visible = false;
+                painelNickname.Visible = true;
+                painelNickname.BringToFront();
+                txtNickname.Focus();
+            };
+
+            Button btnRanking = new Button();
+            btnRanking.ForeColor = Color.White;
+            btnRanking.Text = "RANKING";
+            btnRanking.Font = new Font("Arial", 13, FontStyle.Bold);
+            btnRanking.Size = new Size(220, 45);
+            btnRanking.Location = new Point(490, 375);
+            btnRanking.Click += (sender, e) => MostrarRanking();
+
+            painelMenu.Controls.Add(titulo);
+            painelMenu.Controls.Add(btnStart);
+            painelMenu.Controls.Add(btnRanking);
+
+            this.Controls.Add(painelMenu);
+            painelMenu.BringToFront();
+        }
+
+        // =====================================
+        // TELA DE NICKNAME
+        // =====================================
+
+        private void CriarPainelNickname()
+        {
+            painelNickname = new Panel();
+            painelNickname.Dock = DockStyle.Fill;
+            painelNickname.BackColor = Color.FromArgb(25, 25, 45);
+            painelNickname.Visible = false;
+
+            Label titulo = new Label();
+            titulo.Text = "DIGITE SEU NICKNAME";
+            titulo.ForeColor = Color.Gold;
+            titulo.Font = new Font("Arial", 22, FontStyle.Bold);
+            titulo.TextAlign = ContentAlignment.MiddleCenter;
+            titulo.Size = new Size(600, 60);
+            titulo.Location = new Point(300, 230);
+
+            txtNickname = new TextBox();
+            txtNickname.Font = new Font("Arial", 16);
+            txtNickname.TextAlign = HorizontalAlignment.Center;
+            txtNickname.MaxLength = 20;
+            txtNickname.Size = new Size(300, 35);
+            txtNickname.Location = new Point(450, 310);
+
+            Button btnIniciar = new Button();
+            btnIniciar.ForeColor = Color.White;
+            btnIniciar.Text = "INICIAR AVENTURA";
+            btnIniciar.Font = new Font("Arial", 13, FontStyle.Bold);
+            btnIniciar.Size = new Size(240, 50);
+            btnIniciar.Location = new Point(480, 380);
+            btnIniciar.Click += (sender, e) =>
+            {
+                if (string.IsNullOrWhiteSpace(txtNickname.Text))
+                {
+                    MessageBox.Show("Digite um nickname para continuar.",
+                        "Nickname necessário", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    txtNickname.Focus();
+                    return;
+                }
+
+                nicknameJogador = txtNickname.Text.Trim().Replace("|", "/");
+                rankingSalvo = false;
+
+                painelNickname.Visible = false;
+                pictureBoxMapa.Visible = true;
+                pictureBoxMapa.BringToFront();
+
+                timerMovimento.Start();
+                pictureBoxMapa.Invalidate();
+            };
+
+            painelNickname.Controls.Add(titulo);
+            painelNickname.Controls.Add(txtNickname);
+            painelNickname.Controls.Add(btnIniciar);
+
+            this.Controls.Add(painelNickname);
+            painelNickname.BringToFront();
+        }
+
+        // =====================================
+        // SISTEMA DE RANKING
+        // =====================================
+
+        private List<RegistroRanking> CarregarRanking()
+        {
+            List<RegistroRanking> registros = new List<RegistroRanking>();
+
+            if (!File.Exists(caminhoRanking))
+                return registros;
+
+            string[] linhas = File.ReadAllLines(caminhoRanking);
+
+            foreach (string linha in linhas)
+            {
+                string[] partes = linha.Split('|');
+
+                if (partes.Length == 2)
+                {
+                    int xp;
+                    if (int.TryParse(partes[1], out xp))
+                        registros.Add(new RegistroRanking(partes[0], xp));
+                }
+            }
+
+            return registros;
+        }
+
+        private void MostrarRanking()
+        {
+            List<RegistroRanking> registros = CarregarRanking();
+
+            if (registros.Count == 0)
+            {
+                MessageBox.Show("Ainda não há pontuações registradas.",
+                    "Ranking", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            registros.Sort((a, b) => b.XP.CompareTo(a.XP));
+
+            string texto = "RANKING - MELHORES PONTUAÇÕES\n\n";
+            int limite = Math.Min(10, registros.Count);
+
+            for (int i = 0; i < limite; i++)
+                texto += $"{i + 1}. {registros[i].Nickname} - {registros[i].XP} XP\n";
+
+            MessageBox.Show(texto, "Ranking",
+                MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+
+        private void SalvarRanking()
+        {
+            if (rankingSalvo || string.IsNullOrWhiteSpace(nicknameJogador))
+                return;
+
+            try
+            {
+                List<RegistroRanking> registros = CarregarRanking();
+                RegistroRanking registroExistente = null;
+
+                foreach (RegistroRanking registro in registros)
+                {
+                    if (string.Equals(registro.Nickname, nicknameJogador,
+                        StringComparison.OrdinalIgnoreCase))
+                    {
+                        registroExistente = registro;
+                        break;
+                    }
+                }
+
+                if (registroExistente == null)
+                {
+                    registros.Add(new RegistroRanking(nicknameJogador, pontuacao));
+                }
+                else if (pontuacao > registroExistente.XP)
+                {
+                    registroExistente.XP = pontuacao;
+                    registroExistente.Nickname = nicknameJogador;
+                }
+
+                List<string> linhas = new List<string>();
+
+                foreach (RegistroRanking registro in registros)
+                    linhas.Add(registro.Nickname + "|" + registro.XP);
+
+                File.WriteAllLines(caminhoRanking, linhas);
+                rankingSalvo = true;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Não foi possível salvar o ranking.\n" + ex.Message,
+                    "Erro ao salvar", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+        }
 
         // =====================================
         // DESENHAR ELEMENTOS SOBRE O MAPA
@@ -460,64 +607,25 @@ namespace Tortuguita_Saga
         private void DesenharInimigos(object sender, PaintEventArgs e)
         {
             Graphics g = e.Graphics;
-
             g.InterpolationMode = InterpolationMode.NearestNeighbor;
             g.PixelOffsetMode = PixelOffsetMode.Half;
 
-
-            // =====================================
             // ARENAS
-            // =====================================
+            g.DrawImage(arenaBlock, posArenaBlock.X, posArenaBlock.Y, 160, 160);
+            g.DrawImage(arenaBonobon, posArenaBonobon.X, posArenaBonobon.Y, 160, 160);
+            g.DrawImage(arenaBelo, posArenaBelo.X, posArenaBelo.Y, 160, 160);
 
-            g.DrawImage(
-                arenaBlock,
-                posArenaBlock.X,
-                posArenaBlock.Y,
-                160,
-                160
-            );
-
-            g.DrawImage(
-                arenaBonobon,
-                posArenaBonobon.X,
-                posArenaBonobon.Y,
-                160,
-                160
-            );
-
-            g.DrawImage(
-                arenaBelo,
-                posArenaBelo.X,
-                posArenaBelo.Y,
-                160,
-                160
-            );
-
-
-            // =====================================
             // BARREIRAS
-            // =====================================
-
             if (!bossBlockDerrotado)
-            {
                 g.DrawImage(barreiraBlock, posBarreiraBlock);
-            }
 
             if (!bossBonobonDerrotado)
-            {
                 g.DrawImage(barreiraBonobon, posBarreiraBonobon);
-            }
 
             if (!bossBeloDerrotado)
-            {
                 g.DrawImage(barreira7Belo, posBarreira7Belo);
-            }
 
-
-            // =====================================
             // BLOCK
-            // =====================================
-
             if (!block1Derrotado)
                 g.DrawImage(block1, posBlock1.X, posBlock1.Y, 48, 48);
 
@@ -527,29 +635,28 @@ namespace Tortuguita_Saga
             if (!bossBlockDerrotado)
                 g.DrawImage(blockBoss, posBlockBoss.X, posBlockBoss.Y, 64, 64);
 
-
             // BON O BON
             if (!bonobon1Derrotado)
                 g.DrawImage(bonobon1, posBonobon1.X, posBonobon1.Y, 48, 48);
+
             if (!bonobon2Derrotado)
                 g.DrawImage(bonobon2, posBonobon2.X, posBonobon2.Y, 48, 48);
+
             if (!bossBonobonDerrotado)
                 g.DrawImage(bonobonBoss, posBonobonBoss.X, posBonobonBoss.Y, 64, 64);
 
             // 7 BELO
             if (!belo1Derrotado)
                 g.DrawImage(belo1, posBelo1.X, posBelo1.Y, 48, 48);
+
             if (!belo2Derrotado)
                 g.DrawImage(belo2, posBelo2.X, posBelo2.Y, 48, 48);
+
             if (!bossBeloDerrotado)
                 g.DrawImage(beloBoss, posBeloBoss.X, posBeloBoss.Y, 64, 64);
 
-
-
-
             if (playerSheet != null)
             {
-                // Cada quadro mede 384 x 256
                 Rectangle origem = new Rectangle(
                     quadroAnimacao * 384,
                     linhaAnimacao * 256,
@@ -557,8 +664,6 @@ namespace Tortuguita_Saga
                     256
                 );
 
-                // Tamanho visual do personagem
-                // A posição representa os pés da tartaruga
                 Rectangle destino = new Rectangle(
                     (int)posJogador.X - 48,
                     (int)posJogador.Y - 64,
@@ -566,15 +671,9 @@ namespace Tortuguita_Saga
                     64
                 );
 
-                g.DrawImage(
-                    playerSheet,
-                    destino,
-                    origem,
-                    GraphicsUnit.Pixel
-                );
+                g.DrawImage(playerSheet, destino, origem, GraphicsUnit.Pixel);
             }
         }
-
 
         // =====================================
         // MOVIMENTAÇÃO AUTOMÁTICA
@@ -604,6 +703,8 @@ namespace Tortuguita_Saga
                 if (paradaAtual < pontosDeParada.Length &&
                     indiceDestino - 1 == pontosDeParada[paradaAtual])
                 {
+                    linhaAnimacao = direcaoParadas[paradaAtual];
+                    quadroAnimacao = 0;
                     IniciarBatalhaAtual();
                     pictureBoxMapa.Invalidate();
                     return;
@@ -622,12 +723,12 @@ namespace Tortuguita_Saga
                 quadroAnimacao++;
                 if (quadroAnimacao >= 4)
                     quadroAnimacao = 0;
+
                 contadorAnimacao = 0;
             }
 
             pictureBoxMapa.Invalidate();
         }
-
 
         // =====================================
         // ATUALIZAR DIREÇÃO DO PERSONAGEM
@@ -638,19 +739,18 @@ namespace Tortuguita_Saga
             if (Math.Abs(dx) > Math.Abs(dy))
             {
                 if (dx > 0)
-                    linhaAnimacao = 2; // Direita
+                    linhaAnimacao = 2;
                 else
-                    linhaAnimacao = 1; // Esquerda
+                    linhaAnimacao = 1;
             }
             else
             {
                 if (dy > 0)
-                    linhaAnimacao = 0; // Frente
+                    linhaAnimacao = 0;
                 else
-                    linhaAnimacao = 3; // Costas
+                    linhaAnimacao = 3;
             }
         }
-
 
         // =====================================
         // CRIAR PAINEL DE BATALHA
@@ -659,7 +759,6 @@ namespace Tortuguita_Saga
         private void CriarPainelBatalha()
         {
             painelBatalha = new Panel();
-
             painelBatalha.Size = new Size(520, 360);
             painelBatalha.BackColor = Color.FromArgb(35, 35, 55);
             painelBatalha.BorderStyle = BorderStyle.FixedSingle;
@@ -670,11 +769,7 @@ namespace Tortuguita_Saga
                 (pictureBoxMapa.ClientSize.Height - painelBatalha.Height) / 2
             );
 
-
-            // TÍTULO
-
             tituloBatalha = new Label();
-
             tituloBatalha.Text = "BATALHA - BLOCK";
             tituloBatalha.ForeColor = Color.Gold;
             tituloBatalha.Font = new Font("Arial", 18, FontStyle.Bold);
@@ -682,54 +777,34 @@ namespace Tortuguita_Saga
             tituloBatalha.Location = new Point(10, 10);
             tituloBatalha.Size = new Size(500, 40);
 
-
-            // STATUS: VIDAS E PONTUAÇÃO
-
             lblStatusBatalha = new Label();
-
             lblStatusBatalha.ForeColor = Color.White;
             lblStatusBatalha.Font = new Font("Arial", 11, FontStyle.Bold);
             lblStatusBatalha.TextAlign = ContentAlignment.MiddleCenter;
             lblStatusBatalha.Location = new Point(10, 50);
             lblStatusBatalha.Size = new Size(500, 30);
 
-
-            // PERGUNTA
-
             textoBatalha = new Label();
-
             textoBatalha.ForeColor = Color.White;
             textoBatalha.Font = new Font("Arial", 12, FontStyle.Bold);
             textoBatalha.TextAlign = ContentAlignment.MiddleCenter;
             textoBatalha.Location = new Point(20, 90);
             textoBatalha.Size = new Size(480, 55);
 
-
-            // ALTERNATIVAS
-
             for (int i = 0; i < 4; i++)
             {
                 botoesRespostas[i] = new Button();
-
                 botoesRespostas[i].Size = new Size(225, 45);
-
                 botoesRespostas[i].Location = new Point(
                     i % 2 == 0 ? 20 : 275,
                     i < 2 ? 165 : 220
                 );
-
-                botoesRespostas[i].Font = new Font(
-                    "Arial",
-                    10,
-                    FontStyle.Bold
-                );
-
+                botoesRespostas[i].Font = new Font("Arial", 10, FontStyle.Bold);
                 botoesRespostas[i].BackColor = Color.FromArgb(65, 65, 90);
                 botoesRespostas[i].ForeColor = Color.White;
                 botoesRespostas[i].FlatStyle = FlatStyle.Flat;
 
                 int resposta = i;
-
                 botoesRespostas[i].Click += (sender, e) =>
                 {
                     VerificarRespostaBlock(resposta);
@@ -738,11 +813,7 @@ namespace Tortuguita_Saga
                 painelBatalha.Controls.Add(botoesRespostas[i]);
             }
 
-
-            // PROGRESSO
-
             lblProgressoBatalha = new Label();
-
             lblProgressoBatalha.ForeColor = Color.LightGray;
             lblProgressoBatalha.Font = new Font("Arial", 10);
             lblProgressoBatalha.TextAlign = ContentAlignment.MiddleCenter;
@@ -759,7 +830,8 @@ namespace Tortuguita_Saga
             btnDica.Click += (sender, e) =>
             {
                 Pergunta p = perguntasSelecionadas[perguntaAtual];
-                MessageBox.Show(p.Dica, "Dica", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show(p.Dica, "Dica",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
             };
             painelBatalha.Controls.Add(btnDica);
 
@@ -769,10 +841,8 @@ namespace Tortuguita_Saga
             painelBatalha.Controls.Add(lblProgressoBatalha);
 
             pictureBoxMapa.Controls.Add(painelBatalha);
-
             painelBatalha.BringToFront();
         }
-
 
         // =====================================
         // NOMES E BANCO DO GRUPO ATUAL
@@ -787,8 +857,8 @@ namespace Tortuguita_Saga
 
         private string ObterNomeInimigo()
         {
-            if (etapaInimigo == 0) return "MONSTRINHO 1";
-            if (etapaInimigo == 1) return "MONSTRINHO 2";
+            if (etapaInimigo == 0) return "INIMIGO 1";
+            if (etapaInimigo == 1) return "INIMIGO 2";
             return "BOSS";
         }
 
@@ -799,7 +869,6 @@ namespace Tortuguita_Saga
             return bancoPerguntasBelo;
         }
 
-
         // =====================================
         // INICIAR BATALHA ATUAL
         // =====================================
@@ -809,23 +878,25 @@ namespace Tortuguita_Saga
             batalhaIniciada = true;
             timerMovimento.Stop();
 
-            // Bosses ficam à frente da escada, olhando para cima.
-            linhaAnimacao = etapaInimigo == 2 ? 3 : 2;
             quadroAnimacao = 0;
-
             perguntaAtual = 0;
             acertosBatalha = 0;
             perguntasSelecionadas.Clear();
 
-            int quantidadePerguntas = etapaInimigo == 2 ? 3 : 1;
-            List<Pergunta> bancoDisponivel = new List<Pergunta>(ObterBancoAtual());
+            // Inicializa o conjunto apenas uma vez por grupo.
+            if (perguntasDisponiveisGrupo == null)
+                perguntasDisponiveisGrupo = new List<Pergunta>(ObterBancoAtual());
 
-            // Sorteia sem repetir perguntas dentro da mesma batalha.
-            for (int i = 0; i < quantidadePerguntas; i++)
+            int quantidadePerguntas = etapaInimigo == 2 ? 3 : 1;
+
+            // Perguntas usadas são removidas do conjunto do nível atual.
+            for (int i = 0;
+                 i < quantidadePerguntas && perguntasDisponiveisGrupo.Count > 0;
+                 i++)
             {
-                int indiceSorteado = sorteador.Next(bancoDisponivel.Count);
-                perguntasSelecionadas.Add(bancoDisponivel[indiceSorteado]);
-                bancoDisponivel.RemoveAt(indiceSorteado);
+                int indiceSorteado = sorteador.Next(perguntasDisponiveisGrupo.Count);
+                perguntasSelecionadas.Add(perguntasDisponiveisGrupo[indiceSorteado]);
+                perguntasDisponiveisGrupo.RemoveAt(indiceSorteado);
             }
 
             painelBatalha.Visible = true;
@@ -833,7 +904,6 @@ namespace Tortuguita_Saga
             pictureBoxMapa.Invalidate();
             MostrarPerguntaAtual();
         }
-
 
         // =====================================
         // MOSTRAR PERGUNTA SORTEADA
@@ -863,10 +933,10 @@ namespace Tortuguita_Saga
                 botoesRespostas[i].Enabled = true;
                 botoesRespostas[i].Visible = true;
             }
+
             btnDica.Visible = true;
             btnDica.Enabled = !string.IsNullOrEmpty(pergunta.Dica);
         }
-
 
         // =====================================
         // VERIFICAR RESPOSTA
@@ -885,7 +955,6 @@ namespace Tortuguita_Saga
                 acertosBatalha++;
                 pontuacao += pontosPorAcerto;
 
-                // Para os dois monstrinhos, um acerto encerra a batalha.
                 if (etapaInimigo < 2)
                 {
                     MessageBox.Show(
@@ -909,8 +978,6 @@ namespace Tortuguita_Saga
                 return;
             }
 
-            // No Boss, cada uma das três perguntas é respondida uma vez.
-            // Nos monstrinhos, uma resposta errada permite tentar de novo.
             if (etapaInimigo == 2)
             {
                 perguntaAtual++;
@@ -923,7 +990,6 @@ namespace Tortuguita_Saga
 
             MostrarPerguntaAtual();
         }
-
 
         // =====================================
         // AVALIAR RESULTADO DO BOSS
@@ -943,7 +1009,6 @@ namespace Tortuguita_Saga
                 FinalizarBatalhaDerrota();
             }
         }
-
 
         // =====================================
         // AVANÇAR PARA O PRÓXIMO INIMIGO
@@ -980,6 +1045,10 @@ namespace Tortuguita_Saga
             {
                 grupoAtual++;
                 etapaInimigo = 0;
+
+                // O próximo grupo começa com seu próprio banco completo.
+                if (grupoAtual < 3)
+                    perguntasDisponiveisGrupo = new List<Pergunta>(ObterBancoAtual());
             }
 
             pictureBoxMapa.Invalidate();
@@ -995,13 +1064,14 @@ namespace Tortuguita_Saga
             timerMovimento.Start();
         }
 
-
         // =====================================
         // FINALIZAR JOGO COM VITÓRIA
         // =====================================
 
         private void FinalizarJogoVitoria()
         {
+            SalvarRanking();
+
             batalhaIniciada = true;
             timerMovimento.Stop();
             painelBatalha.Visible = true;
@@ -1014,9 +1084,9 @@ namespace Tortuguita_Saga
 
             foreach (Button botao in botoesRespostas)
                 botao.Visible = false;
+
             btnDica.Visible = false;
         }
-
 
         // =====================================
         // FINALIZAR BATALHA COM DERROTA
@@ -1024,8 +1094,14 @@ namespace Tortuguita_Saga
 
         private void FinalizarBatalhaDerrota()
         {
+            SalvarRanking();
+
             batalhaIniciada = true;
             timerMovimento.Stop();
+
+            painelBatalha.Visible = true;
+            painelBatalha.BringToFront();
+
             tituloBatalha.Text = "FIM DE JOGO!";
             textoBatalha.Text = $"Você ficou sem vidas ou não venceu o Boss.\nPontuação: {pontuacao} pontos.";
             lblStatusBatalha.Text = "DERROTA";
@@ -1033,8 +1109,9 @@ namespace Tortuguita_Saga
 
             foreach (Button botao in botoesRespostas)
                 botao.Visible = false;
-        }
 
+            btnDica.Visible = false;
+        }
 
         // =====================================
         // DERROTAR BOSSES
@@ -1043,24 +1120,20 @@ namespace Tortuguita_Saga
         private void DerrotarBossBlock()
         {
             bossBlockDerrotado = true;
-
             pictureBoxMapa.Invalidate();
         }
 
         private void DerrotarBossBonobon()
         {
             bossBonobonDerrotado = true;
-
             pictureBoxMapa.Invalidate();
         }
 
         private void DerrotarBossBelo()
         {
             bossBeloDerrotado = true;
-
             pictureBoxMapa.Invalidate();
         }
-
 
         // =====================================
         // LIBERAR MEMÓRIA
@@ -1069,9 +1142,7 @@ namespace Tortuguita_Saga
         protected override void OnFormClosed(FormClosedEventArgs e)
         {
             timerMovimento?.Stop();
-
             timerMovimento?.Dispose();
-
 
             block1?.Dispose();
             block2?.Dispose();
