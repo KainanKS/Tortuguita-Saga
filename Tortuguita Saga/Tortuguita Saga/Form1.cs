@@ -300,6 +300,7 @@ namespace Tortuguita_Saga
 
         private Button[] botoesRespostas = new Button[4];
         private Button btnDica;
+        private Button btnVoltarMenu;
 
         // =====================================
         // CONSTRUTOR
@@ -835,6 +836,18 @@ namespace Tortuguita_Saga
             };
             painelBatalha.Controls.Add(btnDica);
 
+            btnVoltarMenu = new Button();
+            btnVoltarMenu.Text = "VOLTAR AO MENU";
+            btnVoltarMenu.Font = new Font("Arial", 11, FontStyle.Bold);
+            btnVoltarMenu.Size = new Size(200, 45);
+            btnVoltarMenu.Location = new Point(160, 220);
+            btnVoltarMenu.BackColor = Color.FromArgb(65, 65, 90);
+            btnVoltarMenu.ForeColor = Color.White;
+            btnVoltarMenu.FlatStyle = FlatStyle.Flat;
+            btnVoltarMenu.Visible = false;
+            btnVoltarMenu.Click += (sender, e) => VoltarAoMenu();
+            painelBatalha.Controls.Add(btnVoltarMenu);
+
             painelBatalha.Controls.Add(tituloBatalha);
             painelBatalha.Controls.Add(lblStatusBatalha);
             painelBatalha.Controls.Add(textoBatalha);
@@ -936,6 +949,7 @@ namespace Tortuguita_Saga
 
             btnDica.Visible = true;
             btnDica.Enabled = !string.IsNullOrEmpty(pergunta.Dica);
+            btnVoltarMenu.Visible = false;
         }
 
         // =====================================
@@ -1086,6 +1100,7 @@ namespace Tortuguita_Saga
                 botao.Visible = false;
 
             btnDica.Visible = false;
+            btnVoltarMenu.Visible = true;
         }
 
         // =====================================
@@ -1111,6 +1126,47 @@ namespace Tortuguita_Saga
                 botao.Visible = false;
 
             btnDica.Visible = false;
+            btnVoltarMenu.Visible = true;
+        }
+
+        // =====================================
+        // VOLTAR AO MENU INICIAL
+        // =====================================
+
+        private void VoltarAoMenu()
+        {
+            timerMovimento.Stop();
+
+            block1Derrotado = block2Derrotado = blockBossDerrotado = false;
+            bonobon1Derrotado = bonobon2Derrotado = bonobonBossDerrotado = false;
+            belo1Derrotado = belo2Derrotado = beloBossDerrotado = false;
+            bossBlockDerrotado = bossBonobonDerrotado = bossBeloDerrotado = false;
+
+            vidasJogador = 3;
+            pontuacao = 0;
+            perguntaAtual = 0;
+            acertosBatalha = 0;
+            grupoAtual = 0;
+            etapaInimigo = 0;
+            paradaAtual = 0;
+            indiceDestino = 1;
+            batalhaIniciada = false;
+            rankingSalvo = false;
+            perguntasDisponiveisGrupo = null;
+            perguntasSelecionadas.Clear();
+
+            posJogador = caminhoJogador[0];
+            linhaAnimacao = 0;
+            quadroAnimacao = 0;
+            contadorAnimacao = 0;
+
+            btnVoltarMenu.Visible = false;
+            painelBatalha.Visible = false;
+            pictureBoxMapa.Visible = false;
+            txtNickname.Clear();
+
+            painelMenu.Visible = true;
+            painelMenu.BringToFront();
         }
 
         // =====================================
