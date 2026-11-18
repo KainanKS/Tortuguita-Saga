@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.IO;
+using System.Runtime.ConstrainedExecution;
 using System.Windows.Forms;
 
 namespace Tortuguita_Saga
@@ -192,60 +193,90 @@ namespace Tortuguita_Saga
             public string Enunciado;
             public string[] Alternativas;
             public int RespostaCorreta;
+            public string Dica;
 
-            public Pergunta(string enunciado, string[] alternativas, int respostaCorreta)
+            public Pergunta(string enunciado, string[] alternativas, int respostaCorreta, string dica = "" )
             {
                 Enunciado = enunciado;
                 Alternativas = alternativas;
                 RespostaCorreta = respostaCorreta;
+                Dica = dica;
             }
         }
 
         // BLOCK - FÁCIL
         private List<Pergunta> bancoPerguntasBlock = new List<Pergunta>
         {
-            new Pergunta("Qual linha de chocolates da Arcor ficou conhecida por um divertido 'ritual' na hora de consumir o produto?", new string[] { "7Belo", "Tortuguita", "Bon o Bon", "Triunfo" }, 1),
-            new Pergunta("De que país vem a Arcor?", new string[] { "Chile", "Argentina", "Itália", "Suíça" }, 1),
-            new Pergunta("Qual marca da Arcor sabe contar até 7?", new string[] { "Bon o Bon", "Tortuguita", "Poosh", "7Belo" }, 3),
-            new Pergunta("Qual marca da Arcor é ideal para estourar bola de chiclete na cara do amigo?", new string[] { "Triunfo", "Amor", "Butter Toffees", "Poosh" }, 3),
-            new Pergunta("Qual bicho é o mascote da Tortuguita e nunca chega atrasado, porque nunca teve pressa?", new string[] { "Coelho", "Preguiça", "Tartaruga", "Caracol" }, 2),
-            new Pergunta("Qual sabor clássico de Poosh faz festa na boca?", new string[] { "Feijoada", "Tutti frutti", "Cebola", "Churrasco" }, 1),
-            new Pergunta("Qual personagem já virou ovo de Páscoa com fone de ouvido de brinde?", new string[] { "Block", "Mogul", "7Belo", "Tortuguita" }, 3),
-            new Pergunta("Qual marca da Arcor é para quem acha que chocolate bom é 'muito chocolate, muito recheio'?", new string[] { "Poosh", "Block", "Mogul", "7Belo" }, 1),
-            new Pergunta("Qual bombom da Arcor é um abraço em forma de doce: wafer crocante, recheio cremoso e chocolate por fora?", new string[] { "Bon o Bon", "Poosh", "Mogul", "7Belo" }, 0),
-            new Pergunta("Qual é o nome da marca de biscoitos da Arcor?", new string[] { "Tortuguita", "Triunfo", "Poosh", "7Belo" }, 1),
-
-
+            new Pergunta("Qual linha de chocolates da Arcor ficou conhecida por um divertido 'ritual' na hora de consumir o produto?", new string[] { "7Belo", "Tortuguita", "Bon o Bon", "Triunfo" }, 1, 
+                "Pense na marca ligada a um personagem animal e a uma brincadeira na hora de comer, não só ao sabor."),
+            new Pergunta("De que país vem a Arcor?", new string[] { "Chile", "Argentina", "Itália", "Suíça" }, 1, 
+                "É o vizinho do Brasil famoso por tango, mate e alfajor."),
+            new Pergunta("Qual marca da Arcor sabe contar até 7?", new string[] { "Bon o Bon", "Tortuguita", "Poosh", "7Belo" }, 3, 
+                "O nome da marca já carrega um número."),
+            new Pergunta("Qual marca da Arcor é ideal para estourar bola de chiclete na cara do amigo?", new string[] { "Triunfo", "Amor", "Butter Toffees", "Poosh" }, 3,
+                "Pense em chiclete: só uma marca da lista é de goma de mascar"),
+            new Pergunta("Qual bicho é o mascote da Tortuguita e nunca chega atrasado, porque nunca teve pressa?", new string[] { "Coelho", "Preguiça", "Tartaruga", "Caracol" }, 2,
+                "Animal lento que carrega a casa nas costas. Pense no casco!"),
+            new Pergunta("Qual sabor clássico de Poosh faz festa na boca?", new string[] { "Feijoada", "Tutti frutti", "Cebola", "Churrasco" }, 1,
+                "O nome do sabor vem do italiano e significa, literalmente, 'todas as frutas'."),
+            new Pergunta("Qual personagem já virou ovo de Páscoa com fone de ouvido de brinde?", new string[] { "Block", "Mogul", "7Belo", "Tortuguita" }, 3,
+                "É o personagem mais famoso da Arcor no Brasil, o mesmo mascote que aparece nas versões de Páscoa."),
+            new Pergunta("Qual marca da Arcor é para quem acha que chocolate bom é 'muito chocolate, muito recheio'?", new string[] { "Poosh", "Block", "Mogul", "7Belo" }, 1,
+                "O nome lembra 'bloco' em inglês, e a proposta da marca é ter chocolate de sobra."),
+            new Pergunta("Qual bombom da Arcor é um abraço em forma de doce: wafer crocante, recheio cremoso e chocolate por fora?", new string[] { "Bon o Bon", "Poosh", "Mogul", "7Belo" }, 0,
+                "O nome brinca com a palavra 'bom', dita duas vezes. Wafer, recheio e chocolate: é o bombom clássico da marca."),
+            new Pergunta("Qual é o nome da marca de biscoitos da Arcor?", new string[] { "Tortuguita", "Triunfo", "Poosh", "7Belo" }, 1,
+                "É uma marca bastante conhecida no corredor de biscoitos dos supermercados."),
         };
 
         // BON O BON - MÉDIO
         private List<Pergunta> bancoPerguntasBonobon = new List<Pergunta>
         {
-            new Pergunta("Em 1996, um icônico comercial da Tortuguita foi ao ar em todo o Brasil, marcando uma geração. Qual foi o famoso bordão?", new string[] { "Paspalho", "Estrupício", "Abestado", "Estúpida" }, 3),
-            new Pergunta("A Tortuguita é parceira de qual projeto de proteção às tartarugas marinhas?", new string[] { "Tartarugas Ninja", "Projeto Casquinha", "Projeto Tamar", "Operação Casco" }, 2),
-            new Pergunta("Qual doce brasileiro de amendoim ganhou versão de Bon o Bon?", new string[] { "Pão de queijo", "Coxinha", "Paçoca", "Cuscuz" }, 2),
-            new Pergunta("Qual marca da Arcor fez gominhas em formato de fantasma para o Halloween?", new string[] { "Poosh", "Block", "Tortuguita", "Mogul" }, 3),
-            new Pergunta("Quem fundou a Arcor?", new string[] { "Willy Wonka", "Papai Noel", "Grinch", "Fulvio Pagani" }, 3),
-            new Pergunta("O Bon o Bon, que era só bombom, estreou no Brasil em qual categoria nova?", new string[] { "Macarrão", "Sopa", "Biscoito", "Feijão" }, 2),
-            new Pergunta("Em 2026, o sabor 7Belo foi parar em qual produto 'de academia'?", new string[] { "Halteres", "Esteira", "Creatina e pré-treino", "Cinta modeladora" }, 2),
-            new Pergunta("Além do chocolate ao leite, qual versão de chocolate a Tortuguita também tem?", new string[] { "Branco", "Verde", "Invisível", "De feijão" }, 0),
-            new Pergunta("Qual sabor de 7Belo existe de verdade?", new string[] { "Framboesa", "Brócolis", "Sardinha", "Cebola" }, 0),
-            new Pergunta("A 7Belo é uma bala de que tipo?", new string[] { "Mastigável", "Líquida", "Feita de ferro", "Que vira fumaça" }, 0),
+            new Pergunta("Em 1996, um icônico comercial da Tortuguita foi ao ar em todo o Brasil, marcando uma geração. Qual foi o famoso bordão?", new string[] { "Paspalho", "Estrupício", "Abestado", "Estúpida" }, 3,
+                "Pense em uma palavra engraçada, de xingamento leve e antigo."),
+            new Pergunta("A Tortuguita é parceira de qual projeto de proteção às tartarugas marinhas?", new string[] { "Tartarugas Ninja", "Projeto Casquinha", "Projeto Tamar", "Operação Casco" }, 2,
+                "O nome do projeto é a junção de 'tartaruga' com 'marinha'. Ele atua no litoral brasileiro."),
+            new Pergunta("Qual doce brasileiro de amendoim ganhou versão de Bon o Bon?", new string[] { "Pão de queijo", "Coxinha", "Paçoca", "Cuscuz" }, 2,
+                "É um doce tradicional de festas juninas, que se desmancha na boca."),
+            new Pergunta("Qual marca da Arcor fez gominhas em formato de fantasma para o Halloween?", new string[] { "Poosh", "Block", "Tortuguita", "Mogul" }, 3,
+                "Gominhas de fantasma lembram jujubas."),
+            new Pergunta("Quem fundou a Arcor?", new string[] { "Willy Wonka", "Papai Noel", "Grinch", "Fulvio Pagani" }, 3,
+                "Elimine os nomes fictícios."),
+            new Pergunta("O Bon o Bon, que era só bombom, estreou no Brasil em qual categoria nova?", new string[] { "Macarrão", "Sopa", "Biscoito", "Feijão" }, 2,
+                "Pense em algo seco e crocante vendido em pacote, que combina com o wafer do bombom. Nada de comida de prato."),
+            new Pergunta("Em 2026, o sabor 7Belo foi parar em qual produto 'de academia'?", new string[] { "Halteres", "Esteira", "Creatina e pré-treino", "Cinta modeladora" }, 2,
+                "Pense naquele pó que o pessoal mistura na garrafinha antes do treino."),
+            new Pergunta("Além do chocolate ao leite, qual versão de chocolate a Tortuguita também tem?", new string[] { "Branco", "Verde", "Invisível", "De feijão" }, 0,
+                "Pense na versão mais clara do chocolate."),
+            new Pergunta("Qual sabor de 7Belo existe de verdade?", new string[] { "Framboesa", "Brócolis", "Sardinha", "Cebola" }, 0,
+                "É um sabor de fruta vermelha, parecido com morango, comum em doces. Elimine os sabores salgados."),
+            new Pergunta("A 7Belo é uma bala de que tipo?", new string[] { "Mastigável", "Líquida", "Feita de ferro", "Que vira fumaça" }, 0,
+                "Pense na textura: uma bala que você mastiga. Líquida, de ferro e de fumaça não fazem sentido para bala."),
         };
 
         // 7BELO - DIFÍCIL
         private List<Pergunta> bancoPerguntasBelo = new List<Pergunta>
         {
-            new Pergunta("Em que ano a Arcor iniciou suas atividades no Brasil?", new string[] { "1971", "1981", "1984", "1993" }, 1),
-            new Pergunta("A Arcor está presente em cerca de quantos países?", new string[] {"Só 3", "12", "Cerca de 120", "Só 1" }, 2),
-            new Pergunta("Qual destas marcas NÃO pertence à Arcor?", new string[] { "Bon o Bon", "Poosh", "7Belo", "Nutella" }, 3),
-            new Pergunta("Qual dessas marcas a Arcor comprou da Nestlé?", new string[] { "Kit Kat", "Poosh", "Bis", "Sonho de Valsa" }, 1),
-            new Pergunta("Em qual cidade paulista fica a fábrica de chocolates da Arcor?", new string[] {  "Gramado", "Bragança Paulista", "Fortaleza", "Manaus"}, 1),
-            new Pergunta("Em que ano a Arcor foi fundada?", new string[] { "1851", "2021", "2001", "1951"}, 3),
-            new Pergunta("Em qual cidade nasceu a Arcor?", new string[] { "Arroyito", "Buenos Aires", "Rosário", "Mendoza" }, 0),
-            new Pergunta("A Arcor estreou em qual evento 'gamer' gigante do Brasil?", new string[] { "Rock in Rio", "Brasil Game Show (BGS)", "Festa do Peão", "Feira do Livro" }, 1),
-            new Pergunta("Qual é o nome da linha de Mogul que chegou ao Brasil?", new string[] { "Mogul 180", "Mogul 360", "Mogul 90", "Mogul 1000" }, 1),
-            new Pergunta("As gominhas Mogul 360 chamam atenção por serem...?", new string[] { "Quadradas e invisíveis", "Gigantes como pneus", "Capazes de cantar quando mordidas", "Translúcidas e em 3D" }, 3),
+            new Pergunta("Em que ano a Arcor iniciou suas atividades no Brasil?", new string[] { "1971", "1981", "1984", "1993" }, 1,
+                "Foi nos anos 80, bem no começo da década. Entre as opções, duas são dessa época: pense na mais próxima do início."),
+            new Pergunta("A Arcor está presente em cerca de quantos países?", new string[] {"Só 3", "12", "Cerca de 120", "Só 1" }, 2,
+                "Ela é multinacional de grande porte. Elimine os extremos."),
+            new Pergunta("Qual destas marcas NÃO pertence à Arcor?", new string[] { "Bon o Bon", "Poosh", "7Belo", "Nutella" }, 3,
+                "Uma das marcas é de uma multinacional italiana famosa por um creme de avelã."),
+            new Pergunta("Qual dessas marcas a Arcor comprou da Nestlé?", new string[] { "Kit Kat", "Poosh", "Bis", "Sonho de Valsa" }, 1,
+                "Entre as opções, três são chocolates muito conhecidos. A Arcor é forte em guloseimas, então pense em goma de mascar."),
+            new Pergunta("Em qual cidade paulista fica a fábrica de chocolates da Arcor?", new string[] {  "Gramado", "Bragança Paulista", "Fortaleza", "Manaus"}, 1,
+                "Só uma das opções fica em São Paulo. As outras ficam no Sul, no Nordeste e no Norte do país."),
+            new Pergunta("Em que ano a Arcor foi fundada?", new string[] { "1851", "2021", "2001", "1951"}, 3,
+                "Foi em meados do século XX, depois da Segunda Guerra Mundial."),
+            new Pergunta("Em qual cidade nasceu a Arcor?", new string[] { "Arroyito", "Buenos Aires", "Rosário", "Mendoza" }, 0,
+                "Não é a capital nem uma grande cidade: é um município pequeno da província de Córdoba, na Argentina."),
+            new Pergunta("A Arcor estreou em qual evento 'gamer' gigante do Brasil?", new string[] { "Rock in Rio", "Brasil Game Show (BGS)", "Festa do Peão", "Feira do Livro" }, 1,
+                "Pense em um evento de games."),
+            new Pergunta("Qual é o nome da linha de Mogul que chegou ao Brasil?", new string[] { "Mogul 180", "Mogul 360", "Mogul 90", "Mogul 1000" }, 1,
+                "O número no nome lembra um giro completo, em graus."),
+            new Pergunta("As gominhas Mogul 360 chamam atenção por serem...?", new string[] { "Quadradas e invisíveis", "Gigantes como pneus", "Capazes de cantar quando mordidas", "Translúcidas e em 3D" }, 3,
+                "A linha '360' sugere uma gominha que dá para ver por todos os lados"),
         };
 
         private List<Pergunta> perguntasSelecionadas = new List<Pergunta>();
@@ -262,6 +293,7 @@ namespace Tortuguita_Saga
         private Label lblProgressoBatalha;
 
         private Button[] botoesRespostas = new Button[4];
+        private Button btnDica;
 
 
         // =====================================
@@ -717,6 +749,19 @@ namespace Tortuguita_Saga
             lblProgressoBatalha.Location = new Point(10, 285);
             lblProgressoBatalha.Size = new Size(500, 35);
 
+            btnDica = new Button();
+            btnDica.Text = "💡 Dica";
+            btnDica.Size = new Size(100, 30);
+            btnDica.Location = new Point(210, 320);
+            btnDica.BackColor = Color.Gold;
+            btnDica.ForeColor = Color.Black;
+            btnDica.FlatStyle = FlatStyle.Flat;
+            btnDica.Click += (sender, e) =>
+            {
+                Pergunta p = perguntasSelecionadas[perguntaAtual];
+                MessageBox.Show(p.Dica, "Dica", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            };
+            painelBatalha.Controls.Add(btnDica);
 
             painelBatalha.Controls.Add(tituloBatalha);
             painelBatalha.Controls.Add(lblStatusBatalha);
@@ -818,6 +863,8 @@ namespace Tortuguita_Saga
                 botoesRespostas[i].Enabled = true;
                 botoesRespostas[i].Visible = true;
             }
+            btnDica.Visible = true;
+            btnDica.Enabled = !string.IsNullOrEmpty(pergunta.Dica);
         }
 
 
@@ -967,6 +1014,7 @@ namespace Tortuguita_Saga
 
             foreach (Button botao in botoesRespostas)
                 botao.Visible = false;
+            btnDica.Visible = false;
         }
 
 
