@@ -52,3 +52,4 @@ D:\[GameFaculdade]\PastTortuguitaSagaa\GitTortuguitaSaga\.vs\Tortuguita Saga\Tor
 D:\[GameFaculdade]\PastTortuguitaSagaa\GitTortuguitaSaga\.vs\Tortuguita Saga\Tortuguita Saga\obj\Debug\Tortuguita Saga.csproj.CoreCompileInputs.cache
 D:\[GameFaculdade]\PastTortuguitaSagaa\GitTortuguitaSaga\.vs\Tortuguita Saga\Tortuguita Saga\obj\Debug\Tortuguita Saga.exe
 D:\[GameFaculdade]\PastTortuguitaSagaa\GitTortuguitaSaga\.vs\Tortuguita Saga\Tortuguita Saga\obj\Debug\Tortuguita Saga.pdb
+D:\[GameFaculdade]\PastTortuguitaSagaa\GitTortuguitaSaga\.vs\Tortuguita Saga\Tortuguita Saga\bin\Debug\Assets\Map\bau_aberto.png

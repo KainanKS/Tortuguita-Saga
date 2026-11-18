@@ -113,7 +113,8 @@ namespace Tortuguita_Saga
             3, // Boss Bon o Bon
             1, // 7Belo 1
             1, // 7Belo 2
-            3  // Boss 7Belo
+            3,  // Boss 7Belo
+            3 //Baú
         };
 
         private PointF[] caminhoJogador =
@@ -143,7 +144,11 @@ namespace Tortuguita_Saga
             new PointF(698, 631),
             new PointF(526, 631),
             new PointF(526, 631),
-            new PointF(526, 631)
+            new PointF(526, 631),
+            new PointF(328, 622),
+            new PointF(173, 612),
+            new PointF(173, 612)
+
         };
 
         private int[] pontosDeParada = { 4, 6, 9, 12, 14, 17, 20, 22, 25 };
@@ -301,6 +306,7 @@ namespace Tortuguita_Saga
         private Button[] botoesRespostas = new Button[4];
         private Button btnDica;
         private Button btnVoltarMenu;
+        private Image bauFinal;
 
         // =====================================
         // CONSTRUTOR
@@ -315,9 +321,13 @@ namespace Tortuguita_Saga
 
             pictureBoxMapa.Dock = DockStyle.Fill;
             pictureBoxMapa.SizeMode = PictureBoxSizeMode.StretchImage;
-
             this.Text = "Tortuguita Saga";
-            pictureBoxMapa.Cursor = Cursors.Default;
+            /*
+            pictureBoxMapa.MouseMove += (sender, e) =>
+            {
+                this.Text = $"Tortuguita Saga - X: {e.X} | Y: {e.Y}";
+            };
+            */
 
             // =====================================
             // CARREGAR INIMIGOS
@@ -339,6 +349,13 @@ namespace Tortuguita_Saga
             belo1 = Image.FromFile(Path.Combine(pastaBelo, "7belo1.png"));
             belo2 = Image.FromFile(Path.Combine(pastaBelo, "7belo2.png"));
             beloBoss = Image.FromFile(Path.Combine(pastaBelo, "7beloBoss.png"));
+
+            // =====================================
+            // CARREGAR BAÚ
+            // =====================================
+            bauFinal = Image.FromFile(
+                Path.Combine(Application.StartupPath, "Assets", "Map", "bau_aberto.png")
+            );
 
             // =====================================
             // CARREGAR ARENAS
@@ -616,6 +633,9 @@ namespace Tortuguita_Saga
             g.DrawImage(arenaBonobon, posArenaBonobon.X, posArenaBonobon.Y, 160, 160);
             g.DrawImage(arenaBelo, posArenaBelo.X, posArenaBelo.Y, 160, 160);
 
+            //BAÚ
+            e.Graphics.DrawImage(bauFinal, 141, 529, 64, 64);
+
             // BARREIRAS
             if (!bossBlockDerrotado)
                 g.DrawImage(barreiraBlock, posBarreiraBlock);
@@ -687,6 +707,10 @@ namespace Tortuguita_Saga
 
             if (indiceDestino >= caminhoJogador.Length)
             {
+                linhaAnimacao = 3; // Olha para cima
+                quadroAnimacao = 0;
+
+                pictureBoxMapa.Invalidate();
                 FinalizarJogoVitoria();
                 return;
             }
@@ -1067,14 +1091,10 @@ namespace Tortuguita_Saga
 
             pictureBoxMapa.Invalidate();
 
-            if (grupoAtual >= 3)
-            {
-                FinalizarJogoVitoria();
-                return;
-            }
-
             painelBatalha.Visible = false;
             batalhaIniciada = false;
+
+            // Retoma a caminhada, inclusive depois do último boss.
             timerMovimento.Start();
         }
 
