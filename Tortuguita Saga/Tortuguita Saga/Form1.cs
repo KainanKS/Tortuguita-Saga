@@ -161,6 +161,7 @@ namespace Tortuguita_Saga
         // =====================================
 
         private int vidasJogador = 3;
+        private int[] vidasPorIlha = { 3, 4, 5 };
         private int pontuacao = 0;
         private int perguntaAtual = 0;
         private int acertosBatalha = 0;
@@ -998,7 +999,7 @@ namespace Tortuguita_Saga
             if (perguntasDisponiveisGrupo == null)
                 perguntasDisponiveisGrupo = new List<Pergunta>(ObterBancoAtual());
 
-            int quantidadePerguntas = etapaInimigo == 2 ? 3 : 1;
+            int quantidadePerguntas = etapaInimigo == 2 ? 4 : 3;
 
             // Perguntas usadas são removidas do conjunto do nível atual.
             for (int i = 0;
@@ -1033,10 +1034,7 @@ namespace Tortuguita_Saga
             textoBatalha.Text = pergunta.Enunciado;
             lblStatusBatalha.Text = $"Vidas: {vidasJogador}     |     Pontuação: {pontuacao}";
 
-            if (etapaInimigo == 2)
-                lblProgressoBatalha.Text = $"Pergunta {perguntaAtual + 1} de 3     |     Acertos: {acertosBatalha}";
-            else
-                lblProgressoBatalha.Text = "Acerte a pergunta para derrotar o monstrinho!";
+            lblProgressoBatalha.Text = $"Pergunta {perguntaAtual + 1} de {perguntasSelecionadas.Count}     |     Acertos: {acertosBatalha}";
 
             for (int i = 0; i < 4; i++)
             {
@@ -1068,21 +1066,13 @@ namespace Tortuguita_Saga
                 acertosBatalha++;
                 acertosPorNivel[grupoAtual]++;
                 pontuacao += pontosPorAcerto;
-
-                if (etapaInimigo < 2)
-                {
-                    MessageBox.Show(
-                        $"Resposta correta! +{pontosPorAcerto} pontos! Você derrotou o inimigo!",
-                        "Muito bem!", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                    VencerInimigoAtual();
-                    return;
-                }
             }
             else
             {
                 vidasJogador--;
                 MessageBox.Show(
-                    "Resposta incorreta! Você perdeu uma vida.",
+                    "Resposta incorreta! Você perdeu uma vida.\nResposta certa: "
+                    + pergunta.Alternativas[pergunta.RespostaCorreta],
                     "Ops!", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
 
@@ -1092,16 +1082,7 @@ namespace Tortuguita_Saga
                 return;
             }
 
-            if (etapaInimigo == 2)
-            {
-                perguntaAtual++;
-                if (perguntaAtual >= 3)
-                {
-                    AvaliarResultadoBoss();
-                    return;
-                }
-            }
-
+            perguntaAtual++;
             MostrarPerguntaAtual();
         }
 
@@ -1111,11 +1092,13 @@ namespace Tortuguita_Saga
 
         private void AvaliarResultadoBoss()
         {
-            if (acertosBatalha >= 2)
+            int minimo = etapaInimigo == 2 ? 3 : 2;   // monstrinho: 2 de 3 | boss: 3 de 4
+
+            if (acertosBatalha >= minimo)
             {
                 MessageBox.Show(
-                    "Você acertou pelo menos 2 das 3 perguntas!",
-                    "Boss derrotado!", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    "Você acertou " + acertosBatalha + " de " + perguntasSelecionadas.Count + " perguntas!",
+                    "Inimigo derrotado!", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 VencerInimigoAtual();
             }
             else
@@ -1162,7 +1145,10 @@ namespace Tortuguita_Saga
 
                 // O próximo grupo começa com seu próprio banco completo.
                 if (grupoAtual < 3)
+                {
                     perguntasDisponiveisGrupo = new List<Pergunta>(ObterBancoAtual());
+                    vidasJogador = vidasPorIlha[grupoAtual];
+                }
             }
 
             pictureBoxMapa.Invalidate();
