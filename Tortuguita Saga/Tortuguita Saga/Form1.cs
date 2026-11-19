@@ -292,6 +292,9 @@ namespace Tortuguita_Saga
         private string nicknameJogador = "";
         private string caminhoRanking;
         private bool rankingSalvo = false;
+        private Panel painelFaixa;
+        private ComboBox cmbFaixa;
+        private string faixaEtaria = "";
 
         // =====================================
         // PAINEL DE BATALHA
@@ -307,6 +310,10 @@ namespace Tortuguita_Saga
         private Button btnDica;
         private Button btnVoltarMenu;
         private Image bauFinal;
+        private HashSet<Pergunta> perguntasComDica = new HashSet<Pergunta>();
+        private System.Diagnostics.Stopwatch cronometro = new System.Diagnostics.Stopwatch();
+        private int[] questoesPorNivel = new int[3];
+        private int[] acertosPorNivel = new int[3]; 
 
         // =====================================
         // CONSTRUTOR
@@ -411,6 +418,7 @@ namespace Tortuguita_Saga
 
             CriarMenuInicial();
             CriarPainelNickname();
+            CriarPainelFaixaEtaria();
         }
 
         // =====================================
@@ -507,11 +515,13 @@ namespace Tortuguita_Saga
                 rankingSalvo = false;
 
                 painelNickname.Visible = false;
-                pictureBoxMapa.Visible = true;
-                pictureBoxMapa.BringToFront();
+                painelFaixa.Visible = true;
+                painelFaixa.BringToFront();
 
-                timerMovimento.Start();
-                pictureBoxMapa.Invalidate();
+                //pictureBoxMapa.BringToFront();
+
+                //timerMovimento.Start();
+                //pictureBoxMapa.Invalidate();
             };
 
             painelNickname.Controls.Add(titulo);
@@ -548,6 +558,63 @@ namespace Tortuguita_Saga
             }
 
             return registros;
+        }
+        private void CriarPainelFaixaEtaria()
+        {
+            painelFaixa = new Panel();
+            painelFaixa.Dock = DockStyle.Fill;
+            painelFaixa.BackColor = Color.FromArgb(25, 25, 45);
+            painelFaixa.Visible = false;
+
+            Label titulo = new Label();
+            titulo.Text = "ESCOLHA SUA FAIXA ETÁRIA";
+            titulo.ForeColor = Color.Gold;
+            titulo.Font = new Font("Arial", 22, FontStyle.Bold);
+            titulo.TextAlign = ContentAlignment.MiddleCenter;
+            titulo.Size = new Size(700, 60);
+            titulo.Location = new Point(250, 230);
+
+            cmbFaixa = new ComboBox();
+            cmbFaixa.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmbFaixa.Font = new Font("Arial", 14);
+            cmbFaixa.Size = new Size(300, 35);
+            cmbFaixa.Location = new Point(450, 310);
+            cmbFaixa.Items.AddRange(new string[] {
+        "Até 12 anos", "13 a 17 anos", "18 a 24 anos",
+        "25 a 39 anos", "40 anos ou mais", "Prefiro não informar" });
+
+            Button btnContinuar = new Button();
+            btnContinuar.ForeColor = Color.White;
+            btnContinuar.Text = "CONTINUAR";
+            btnContinuar.Font = new Font("Arial", 13, FontStyle.Bold);
+            btnContinuar.Size = new Size(240, 50);
+            btnContinuar.Location = new Point(480, 380);
+            btnContinuar.Click += (sender, e) =>
+            {
+                if (cmbFaixa.SelectedIndex < 0)
+                {
+                    MessageBox.Show("Escolha uma faixa etária para continuar.",
+                        "Faixa etária necessária", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                faixaEtaria = cmbFaixa.SelectedItem.ToString();
+
+                painelFaixa.Visible = false;
+                pictureBoxMapa.Visible = true;
+                pictureBoxMapa.BringToFront();
+
+                cronometro.Restart();   
+                timerMovimento.Start();
+                pictureBoxMapa.Invalidate();
+            };
+
+            painelFaixa.Controls.Add(titulo);
+            painelFaixa.Controls.Add(cmbFaixa);
+            painelFaixa.Controls.Add(btnContinuar);
+
+            this.Controls.Add(painelFaixa);
+            painelFaixa.BringToFront();
         }
 
         private void MostrarRanking()
@@ -855,7 +922,14 @@ namespace Tortuguita_Saga
             btnDica.Click += (sender, e) =>
             {
                 Pergunta p = perguntasSelecionadas[perguntaAtual];
-                MessageBox.Show(p.Dica, "Dica",
+
+                if (perguntasComDica.Add(p))
+
+                {
+                    pontuacao = Math.Max(0, pontuacao - 5);
+                    lblStatusBatalha.Text = $"Vidas: {vidasJogador}     |     Pontuação: {pontuacao}";
+                }
+                MessageBox.Show(p.Dica + "\n\n(Dica usada: -5 pontos)", "Dica",
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
             };
             painelBatalha.Controls.Add(btnDica);
@@ -987,10 +1061,12 @@ namespace Tortuguita_Saga
 
             Pergunta pergunta = perguntasSelecionadas[perguntaAtual];
             int pontosPorAcerto = (grupoAtual + 1) * 10;
+            questoesPorNivel[grupoAtual]++;
 
             if (respostaEscolhida == pergunta.RespostaCorreta)
             {
                 acertosBatalha++;
+                acertosPorNivel[grupoAtual]++;
                 pontuacao += pontosPorAcerto;
 
                 if (etapaInimigo < 2)
@@ -1103,8 +1179,10 @@ namespace Tortuguita_Saga
         // =====================================
 
         private void FinalizarJogoVitoria()
+
         {
             SalvarRanking();
+            cronometro.Stop();
 
             batalhaIniciada = true;
             timerMovimento.Stop();
@@ -1120,9 +1198,10 @@ namespace Tortuguita_Saga
                 botao.Visible = false;
 
             btnDica.Visible = false;
-            btnVoltarMenu.Visible = true;
+            btnVoltarMenu.Visible = true;   
+            MostrarRelatorio();
         }
-
+        
         // =====================================
         // FINALIZAR BATALHA COM DERROTA
         // =====================================
@@ -1130,6 +1209,8 @@ namespace Tortuguita_Saga
         private void FinalizarBatalhaDerrota()
         {
             SalvarRanking();
+
+            cronometro.Stop();
 
             batalhaIniciada = true;
             timerMovimento.Stop();
@@ -1147,6 +1228,55 @@ namespace Tortuguita_Saga
 
             btnDica.Visible = false;
             btnVoltarMenu.Visible = true;
+        }
+        private string Classificar(double p)
+        {
+            if (p >= 90) return "Mestre das Marcas";
+            if (p >= 70) return "Conhecedor de Marcas";
+            if (p >= 50) return "Aprendiz";
+            return "Iniciante";
+        }
+
+        private void MostrarRelatorio()
+        {
+            string[] nomes = { "Fácil", "Médio", "Difícil" };
+            int[] pesos = { 10, 20, 30 };
+            int totalQ = 0, totalA = 0, maximo = 0;
+            string porNivel = "";
+
+            for (int n = 0; n < 3; n++)
+            {
+                totalQ += questoesPorNivel[n];
+                totalA += acertosPorNivel[n];
+                maximo += questoesPorNivel[n] * pesos[n];
+
+                double p = questoesPorNivel[n] == 0
+                    ? 0
+                    : acertosPorNivel[n] * 100.0 / questoesPorNivel[n];
+
+                porNivel += $"{nomes[n]}: {acertosPorNivel[n]}/{questoesPorNivel[n]} ({p:F1}%)\n";
+            }
+
+            double geral = totalQ == 0 ? 0 : totalA * 100.0 / totalQ;
+            int dicas = perguntasComDica.Count;
+            int tempo = (int)cronometro.Elapsed.TotalSeconds;
+            double media = totalQ == 0 ? 0 : (double)tempo / totalQ;
+            string ritmo = media <= 10 ? "Rápido" : media <= 20 ? "Normal" : "Pausado";
+            double pctPontos = maximo == 0 ? 0 : pontuacao * 100.0 / maximo;
+
+            string texto =
+                "Jogador: " + nicknameJogador + "\n" +
+                "Faixa etária: " + faixaEtaria + "\n\n" +
+                "Desempenho por nível:\n" + porNivel + "\n" +
+                $"Total: {totalA} acertos e {totalQ - totalA} erros ({geral:F1}%)\n" +
+                $"Pontuação: {pontuacao} de {maximo} ({pctPontos:F1}%)\n" +
+                $"Dicas usadas: {dicas} (-{dicas * 5} pontos)\n" +
+                $"Tempo: {tempo / 60} min {tempo % 60} s | Média: {media:F1} s por questão\n" +
+                "Ritmo: " + ritmo + "\n\n" +
+                "Classificação: " + Classificar(geral);
+
+            MessageBox.Show(texto, "Resumo da partida",
+                MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
         // =====================================
@@ -1173,6 +1303,10 @@ namespace Tortuguita_Saga
             batalhaIniciada = false;
             rankingSalvo = false;
             perguntasDisponiveisGrupo = null;
+            perguntasComDica.Clear();
+            questoesPorNivel = new int[3];
+            acertosPorNivel = new int[3];
+            cronometro.Reset();
             perguntasSelecionadas.Clear();
 
             posJogador = caminhoJogador[0];
@@ -1184,6 +1318,8 @@ namespace Tortuguita_Saga
             painelBatalha.Visible = false;
             pictureBoxMapa.Visible = false;
             txtNickname.Clear();
+            cmbFaixa.SelectedIndex = -1;
+            painelFaixa.Visible = false;
 
             painelMenu.Visible = true;
             painelMenu.BringToFront();
