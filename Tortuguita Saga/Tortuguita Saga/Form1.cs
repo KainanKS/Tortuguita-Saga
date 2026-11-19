@@ -498,7 +498,7 @@ namespace Tortuguita_Saga
 
             Button btnIniciar = new Button();
             btnIniciar.ForeColor = Color.White;
-            btnIniciar.Text = "INICIAR AVENTURA";
+            btnIniciar.Text = "CONTINUAR";
             btnIniciar.Font = new Font("Arial", 13, FontStyle.Bold);
             btnIniciar.Size = new Size(240, 50);
             btnIniciar.Location = new Point(480, 380);
@@ -586,7 +586,7 @@ namespace Tortuguita_Saga
 
             Button btnContinuar = new Button();
             btnContinuar.ForeColor = Color.White;
-            btnContinuar.Text = "CONTINUAR";
+            btnContinuar.Text = "INICIAR AVENTURA";
             btnContinuar.Font = new Font("Arial", 13, FontStyle.Bold);
             btnContinuar.Size = new Size(240, 50);
             btnContinuar.Location = new Point(480, 380);
