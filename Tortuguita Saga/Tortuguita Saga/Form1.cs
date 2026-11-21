@@ -4,6 +4,7 @@ using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.IO;
 using System.Windows.Forms;
+using System.Media;
 
 namespace Tortuguita_Saga
 {
@@ -161,7 +162,6 @@ namespace Tortuguita_Saga
         // =====================================
 
         private int vidasJogador = 3;
-        private int[] vidasPorIlha = { 3, 4, 5 };
         private int pontuacao = 0;
         private int perguntaAtual = 0;
         private int acertosBatalha = 0;
@@ -310,6 +310,9 @@ namespace Tortuguita_Saga
         private Button[] botoesRespostas = new Button[4];
         private Button btnDica;
         private Button btnVoltarMenu;
+        private SoundPlayer somMusica;
+        private SoundPlayer somAcerto;
+        private SoundPlayer somErro;
         private Image bauFinal;
         private HashSet<Pergunta> perguntasComDica = new HashSet<Pergunta>();
         private System.Diagnostics.Stopwatch cronometro = new System.Diagnostics.Stopwatch();
@@ -391,6 +394,10 @@ namespace Tortuguita_Saga
             playerSheet = Image.FromFile(Path.Combine(pastaPlayer, "playerTartur.png"));
 
             posJogador = caminhoJogador[0];
+            string pastaSons = Path.Combine(Application.StartupPath, "Sounds");
+            somMusica = new SoundPlayer(Path.Combine(pastaSons, "musica_jogo.wav"));
+            somAcerto = new SoundPlayer(Path.Combine(pastaSons, "som_acerto.wav"));
+            somErro = new SoundPlayer(Path.Combine(pastaSons, "som_erro.wav"));
 
             // =====================================
             // CRIAR PAINEL DE BATALHA
@@ -448,6 +455,7 @@ namespace Tortuguita_Saga
             btnStart.Location = new Point(490, 300);
             btnStart.Click += (sender, e) =>
             {
+                somMusica.PlayLooping();
                 painelMenu.Visible = false;
                 painelNickname.Visible = true;
                 painelNickname.BringToFront();
@@ -999,7 +1007,7 @@ namespace Tortuguita_Saga
             if (perguntasDisponiveisGrupo == null)
                 perguntasDisponiveisGrupo = new List<Pergunta>(ObterBancoAtual());
 
-            int quantidadePerguntas = etapaInimigo == 2 ? 4 : 3;
+            int quantidadePerguntas = etapaInimigo == 2 ? 3 : 1;
 
             // Perguntas usadas são removidas do conjunto do nível atual.
             for (int i = 0;
@@ -1034,7 +1042,9 @@ namespace Tortuguita_Saga
             textoBatalha.Text = pergunta.Enunciado;
             lblStatusBatalha.Text = $"Vidas: {vidasJogador}     |     Pontuação: {pontuacao}";
 
-            lblProgressoBatalha.Text = $"Pergunta {perguntaAtual + 1} de {perguntasSelecionadas.Count}     |     Acertos: {acertosBatalha}";
+            lblProgressoBatalha.Text = etapaInimigo == 2
+            ? $"Pergunta {perguntaAtual + 1} de {perguntasSelecionadas.Count}     |     Acertos: {acertosBatalha}"
+            : "Acerte a pergunta para derrotar o monstrinho!";
 
             for (int i = 0; i < 4; i++)
             {
@@ -1065,11 +1075,15 @@ namespace Tortuguita_Saga
             {
                 acertosBatalha++;
                 acertosPorNivel[grupoAtual]++;
+                somAcerto.PlaySync();
+                somMusica.PlayLooping();
                 pontuacao += pontosPorAcerto;
             }
             else
             {
                 vidasJogador--;
+                somErro.PlaySync();
+                somMusica.PlayLooping();
                 MessageBox.Show(
                     "Resposta incorreta! Você perdeu uma vida.\nResposta certa: "
                     + pergunta.Alternativas[pergunta.RespostaCorreta],
@@ -1082,8 +1096,17 @@ namespace Tortuguita_Saga
                 return;
             }
 
-            perguntaAtual++;
+            if (etapaInimigo == 2)
+            {
+                perguntaAtual++;
+            }
+            else if (respostaEscolhida == pergunta.RespostaCorreta)
+            {
+                perguntaAtual++;   // acertou: acaba as perguntas e avalia
+            }
+
             MostrarPerguntaAtual();
+            
         }
 
         // =====================================
@@ -1092,7 +1115,7 @@ namespace Tortuguita_Saga
 
         private void AvaliarResultadoBoss()
         {
-            int minimo = etapaInimigo == 2 ? 3 : 2;   // monstrinho: 2 de 3 | boss: 3 de 4
+            int minimo = etapaInimigo == 2 ? 2 : 1;   // monstrinho: 1 de 1 | boss: 2 de 3
 
             if (acertosBatalha >= minimo)
             {
@@ -1147,7 +1170,7 @@ namespace Tortuguita_Saga
                 if (grupoAtual < 3)
                 {
                     perguntasDisponiveisGrupo = new List<Pergunta>(ObterBancoAtual());
-                    vidasJogador = vidasPorIlha[grupoAtual];
+                    
                 }
             }
 
@@ -1169,6 +1192,7 @@ namespace Tortuguita_Saga
         {
             SalvarRanking();
             cronometro.Stop();
+            somMusica.Stop();
 
             batalhaIniciada = true;
             timerMovimento.Stop();
@@ -1271,6 +1295,7 @@ namespace Tortuguita_Saga
 
         private void VoltarAoMenu()
         {
+            somMusica.Stop();
             timerMovimento.Stop();
 
             block1Derrotado = block2Derrotado = blockBossDerrotado = false;
