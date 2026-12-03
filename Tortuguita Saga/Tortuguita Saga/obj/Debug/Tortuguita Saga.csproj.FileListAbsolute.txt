@@ -53,3 +53,55 @@ D:\[GameFaculdade]\PastTortuguitaSagaa\GitTortuguitaSaga\.vs\Tortuguita Saga\Tor
 D:\[GameFaculdade]\PastTortuguitaSagaa\GitTortuguitaSaga\.vs\Tortuguita Saga\Tortuguita Saga\obj\Debug\Tortuguita Saga.exe
 D:\[GameFaculdade]\PastTortuguitaSagaa\GitTortuguitaSaga\.vs\Tortuguita Saga\Tortuguita Saga\obj\Debug\Tortuguita Saga.pdb
 D:\[GameFaculdade]\PastTortuguitaSagaa\GitTortuguitaSaga\.vs\Tortuguita Saga\Tortuguita Saga\bin\Debug\Assets\Map\bau_aberto.png
+D:\[GameFaculdade]\PastTortuguitaSagaa\Git2\Tortuguita Saga\Tortuguita Saga\bin\Debug\Assets\Enemys\7Belo\7belo2.png
+D:\[GameFaculdade]\PastTortuguitaSagaa\Git2\Tortuguita Saga\Tortuguita Saga\bin\Debug\Assets\Enemys\7Belo\7belo1.png
+D:\[GameFaculdade]\PastTortuguitaSagaa\Git2\Tortuguita Saga\Tortuguita Saga\bin\Debug\Assets\Enemys\7Belo\7beloBoss.png
+D:\[GameFaculdade]\PastTortuguitaSagaa\Git2\Tortuguita Saga\Tortuguita Saga\bin\Debug\Assets\Enemys\Block\block2.png
+D:\[GameFaculdade]\PastTortuguitaSagaa\Git2\Tortuguita Saga\Tortuguita Saga\bin\Debug\Assets\Enemys\Block\block1.png
+D:\[GameFaculdade]\PastTortuguitaSagaa\Git2\Tortuguita Saga\Tortuguita Saga\bin\Debug\Assets\Enemys\Block\blockBoss.png
+D:\[GameFaculdade]\PastTortuguitaSagaa\Git2\Tortuguita Saga\Tortuguita Saga\bin\Debug\Assets\Enemys\Bonobon\bonobon2.png
+D:\[GameFaculdade]\PastTortuguitaSagaa\Git2\Tortuguita Saga\Tortuguita Saga\bin\Debug\Assets\Enemys\Bonobon\bonobon1.png
+D:\[GameFaculdade]\PastTortuguitaSagaa\Git2\Tortuguita Saga\Tortuguita Saga\bin\Debug\Assets\Enemys\Bonobon\bonobonBoss.png
+D:\[GameFaculdade]\PastTortuguitaSagaa\Git2\Tortuguita Saga\Tortuguita Saga\bin\Debug\Assets\Map\Arenas\7beloAren.png
+D:\[GameFaculdade]\PastTortuguitaSagaa\Git2\Tortuguita Saga\Tortuguita Saga\bin\Debug\Assets\Map\Barriers\7BeloBarreira.png
+D:\[GameFaculdade]\PastTortuguitaSagaa\Git2\Tortuguita Saga\Tortuguita Saga\bin\Debug\Assets\Map\Barriers\blockBarreira.png
+D:\[GameFaculdade]\PastTortuguitaSagaa\Git2\Tortuguita Saga\Tortuguita Saga\bin\Debug\Assets\Map\Barriers\bonobonBarreira.png
+D:\[GameFaculdade]\PastTortuguitaSagaa\Git2\Tortuguita Saga\Tortuguita Saga\bin\Debug\Assets\Map\Arenas\blockAren.png
+D:\[GameFaculdade]\PastTortuguitaSagaa\Git2\Tortuguita Saga\Tortuguita Saga\bin\Debug\Assets\Map\Arenas\bonobonAren.png
+D:\[GameFaculdade]\PastTortuguitaSagaa\Git2\Tortuguita Saga\Tortuguita Saga\bin\Debug\Assets\Map\bau_aberto.png
+D:\[GameFaculdade]\PastTortuguitaSagaa\Git2\Tortuguita Saga\Tortuguita Saga\bin\Debug\Assets\Map\MapaTort.png
+D:\[GameFaculdade]\PastTortuguitaSagaa\Git2\Tortuguita Saga\Tortuguita Saga\bin\Debug\Assets\Player\playerTartur.png
+D:\[GameFaculdade]\PastTortuguitaSagaa\Git2\Tortuguita Saga\Tortuguita Saga\bin\Debug\Sounds\musica_jogo.wav
+D:\[GameFaculdade]\PastTortuguitaSagaa\Git2\Tortuguita Saga\Tortuguita Saga\bin\Debug\Sounds\som_acerto.wav
+D:\[GameFaculdade]\PastTortuguitaSagaa\Git2\Tortuguita Saga\Tortuguita Saga\bin\Debug\Sounds\som_erro.wav
+D:\[GameFaculdade]\PastTortuguitaSagaa\Git2\Tortuguita Saga\Tortuguita Saga\bin\Debug\Tortuguita Saga.exe.config
+D:\[GameFaculdade]\PastTortuguitaSagaa\Git2\Tortuguita Saga\Tortuguita Saga\bin\Debug\Tortuguita Saga.exe
+D:\[GameFaculdade]\PastTortuguitaSagaa\Git2\Tortuguita Saga\Tortuguita Saga\bin\Debug\Tortuguita Saga.pdb
+D:\[GameFaculdade]\PastTortuguitaSagaa\Git2\Tortuguita Saga\Tortuguita Saga\obj\Debug\Tortuguita Saga.csproj.AssemblyReference.cache
+D:\[GameFaculdade]\PastTortuguitaSagaa\Git2\Tortuguita Saga\Tortuguita Saga\obj\Debug\Tortuguita_Saga.Form1.resources
+D:\[GameFaculdade]\PastTortuguitaSagaa\Git2\Tortuguita Saga\Tortuguita Saga\obj\Debug\Tortuguita_Saga.Properties.Resources.resources
+D:\[GameFaculdade]\PastTortuguitaSagaa\Git2\Tortuguita Saga\Tortuguita Saga\obj\Debug\Tortuguita Saga.csproj.GenerateResource.cache
+D:\[GameFaculdade]\PastTortuguitaSagaa\Git2\Tortuguita Saga\Tortuguita Saga\obj\Debug\Tortuguita Saga.csproj.CoreCompileInputs.cache
+D:\[GameFaculdade]\PastTortuguitaSagaa\Git2\Tortuguita Saga\Tortuguita Saga\obj\Debug\Tortuguita Saga.exe
+D:\[GameFaculdade]\PastTortuguitaSagaa\Git2\Tortuguita Saga\Tortuguita Saga\obj\Debug\Tortuguita Saga.pdb
+D:\[GameFaculdade]\PastTortuguitaSagaa\Git2\Tortuguita Saga\Tortuguita Saga\bin\Debug\Microsoft.Win32.Registry.dll
+D:\[GameFaculdade]\PastTortuguitaSagaa\Git2\Tortuguita Saga\Tortuguita Saga\bin\Debug\NAudio.Asio.dll
+D:\[GameFaculdade]\PastTortuguitaSagaa\Git2\Tortuguita Saga\Tortuguita Saga\bin\Debug\NAudio.Core.dll
+D:\[GameFaculdade]\PastTortuguitaSagaa\Git2\Tortuguita Saga\Tortuguita Saga\bin\Debug\NAudio.dll
+D:\[GameFaculdade]\PastTortuguitaSagaa\Git2\Tortuguita Saga\Tortuguita Saga\bin\Debug\NAudio.Midi.dll
+D:\[GameFaculdade]\PastTortuguitaSagaa\Git2\Tortuguita Saga\Tortuguita Saga\bin\Debug\NAudio.Wasapi.dll
+D:\[GameFaculdade]\PastTortuguitaSagaa\Git2\Tortuguita Saga\Tortuguita Saga\bin\Debug\NAudio.WinForms.dll
+D:\[GameFaculdade]\PastTortuguitaSagaa\Git2\Tortuguita Saga\Tortuguita Saga\bin\Debug\NAudio.WinMM.dll
+D:\[GameFaculdade]\PastTortuguitaSagaa\Git2\Tortuguita Saga\Tortuguita Saga\bin\Debug\System.Security.AccessControl.dll
+D:\[GameFaculdade]\PastTortuguitaSagaa\Git2\Tortuguita Saga\Tortuguita Saga\bin\Debug\System.Security.Principal.Windows.dll
+D:\[GameFaculdade]\PastTortuguitaSagaa\Git2\Tortuguita Saga\Tortuguita Saga\bin\Debug\Microsoft.Win32.Registry.xml
+D:\[GameFaculdade]\PastTortuguitaSagaa\Git2\Tortuguita Saga\Tortuguita Saga\bin\Debug\NAudio.xml
+D:\[GameFaculdade]\PastTortuguitaSagaa\Git2\Tortuguita Saga\Tortuguita Saga\bin\Debug\NAudio.Asio.xml
+D:\[GameFaculdade]\PastTortuguitaSagaa\Git2\Tortuguita Saga\Tortuguita Saga\bin\Debug\NAudio.Core.xml
+D:\[GameFaculdade]\PastTortuguitaSagaa\Git2\Tortuguita Saga\Tortuguita Saga\bin\Debug\NAudio.Midi.xml
+D:\[GameFaculdade]\PastTortuguitaSagaa\Git2\Tortuguita Saga\Tortuguita Saga\bin\Debug\NAudio.Wasapi.xml
+D:\[GameFaculdade]\PastTortuguitaSagaa\Git2\Tortuguita Saga\Tortuguita Saga\bin\Debug\NAudio.WinForms.xml
+D:\[GameFaculdade]\PastTortuguitaSagaa\Git2\Tortuguita Saga\Tortuguita Saga\bin\Debug\NAudio.WinMM.xml
+D:\[GameFaculdade]\PastTortuguitaSagaa\Git2\Tortuguita Saga\Tortuguita Saga\bin\Debug\System.Security.AccessControl.xml
+D:\[GameFaculdade]\PastTortuguitaSagaa\Git2\Tortuguita Saga\Tortuguita Saga\bin\Debug\System.Security.Principal.Windows.xml
+D:\[GameFaculdade]\PastTortuguitaSagaa\Git2\Tortuguita Saga\Tortuguita Saga\obj\Debug\Tortugui.36AF34A1.Up2Date

@@ -1,0 +1,9 @@
+# Visual Studio
+.vs/
+**/.vs/
+bin/
+obj/
+
+# Arquivos de usuário
+*.user
+*.suo

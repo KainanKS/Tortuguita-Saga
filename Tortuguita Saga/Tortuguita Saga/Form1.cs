@@ -4,7 +4,7 @@ using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.IO;
 using System.Windows.Forms;
-using System.Media;
+using NAudio.Wave;
 
 namespace Tortuguita_Saga
 {
@@ -310,14 +310,17 @@ namespace Tortuguita_Saga
         private Button[] botoesRespostas = new Button[4];
         private Button btnDica;
         private Button btnVoltarMenu;
-        private SoundPlayer somMusica;
-        private SoundPlayer somAcerto;
-        private SoundPlayer somErro;
+        private AudioFileReader leitorMusica;
+        private WaveOutEvent saidaMusica;
+        private bool musicaTocando = false;
+        private string pastaSons;
+        private AudioFileReader leitorEfeito;
+        private WaveOutEvent saidaEfeito;
         private Image bauFinal;
         private HashSet<Pergunta> perguntasComDica = new HashSet<Pergunta>();
         private System.Diagnostics.Stopwatch cronometro = new System.Diagnostics.Stopwatch();
         private int[] questoesPorNivel = new int[3];
-        private int[] acertosPorNivel = new int[3]; 
+        private int[] acertosPorNivel = new int[3];
 
         // =====================================
         // CONSTRUTOR
@@ -394,10 +397,7 @@ namespace Tortuguita_Saga
             playerSheet = Image.FromFile(Path.Combine(pastaPlayer, "playerTartur.png"));
 
             posJogador = caminhoJogador[0];
-            string pastaSons = Path.Combine(Application.StartupPath, "Sounds");
-            somMusica = new SoundPlayer(Path.Combine(pastaSons, "musica_jogo.wav"));
-            somAcerto = new SoundPlayer(Path.Combine(pastaSons, "som_acerto.wav"));
-            somErro = new SoundPlayer(Path.Combine(pastaSons, "som_erro.wav"));
+            pastaSons = Path.Combine(Application.StartupPath, "Sounds");
 
             // =====================================
             // CRIAR PAINEL DE BATALHA
@@ -455,7 +455,7 @@ namespace Tortuguita_Saga
             btnStart.Location = new Point(490, 300);
             btnStart.Click += (sender, e) =>
             {
-                somMusica.PlayLooping();
+                IniciarMusica();
                 painelMenu.Visible = false;
                 painelNickname.Visible = true;
                 painelNickname.BringToFront();
@@ -613,7 +613,7 @@ namespace Tortuguita_Saga
                 pictureBoxMapa.Visible = true;
                 pictureBoxMapa.BringToFront();
 
-                cronometro.Restart();   
+                cronometro.Restart();
                 timerMovimento.Start();
                 pictureBoxMapa.Invalidate();
             };
@@ -1075,15 +1075,13 @@ namespace Tortuguita_Saga
             {
                 acertosBatalha++;
                 acertosPorNivel[grupoAtual]++;
-                somAcerto.PlaySync();
-                somMusica.PlayLooping();
+                TocarEfeito("som_acerto.wav");
                 pontuacao += pontosPorAcerto;
             }
             else
             {
                 vidasJogador--;
-                somErro.PlaySync();
-                somMusica.PlayLooping();
+                TocarEfeito("som_erro.wav");
                 MessageBox.Show(
                     "Resposta incorreta! Você perdeu uma vida.\nResposta certa: "
                     + pergunta.Alternativas[pergunta.RespostaCorreta],
@@ -1106,7 +1104,7 @@ namespace Tortuguita_Saga
             }
 
             MostrarPerguntaAtual();
-            
+
         }
 
         // =====================================
@@ -1170,7 +1168,7 @@ namespace Tortuguita_Saga
                 if (grupoAtual < 3)
                 {
                     perguntasDisponiveisGrupo = new List<Pergunta>(ObterBancoAtual());
-                    
+
                 }
             }
 
@@ -1192,7 +1190,7 @@ namespace Tortuguita_Saga
         {
             SalvarRanking();
             cronometro.Stop();
-            somMusica.Stop();
+            PararMusica();
 
             batalhaIniciada = true;
             timerMovimento.Stop();
@@ -1208,10 +1206,10 @@ namespace Tortuguita_Saga
                 botao.Visible = false;
 
             btnDica.Visible = false;
-            btnVoltarMenu.Visible = true;   
+            btnVoltarMenu.Visible = true;
             MostrarRelatorio();
         }
-        
+
         // =====================================
         // FINALIZAR BATALHA COM DERROTA
         // =====================================
@@ -1295,7 +1293,7 @@ namespace Tortuguita_Saga
 
         private void VoltarAoMenu()
         {
-            somMusica.Stop();
+            PararMusica();
             timerMovimento.Stop();
 
             block1Derrotado = block2Derrotado = blockBossDerrotado = false;
@@ -1359,6 +1357,77 @@ namespace Tortuguita_Saga
         }
 
         // =====================================
+        // SISTEMA DE ÁUDIO (NAudio)
+        // =====================================
+
+        private void IniciarMusica()
+        {
+            PararMusica();
+
+            leitorMusica = new AudioFileReader(
+                Path.Combine(pastaSons, "musica_jogo.wav"));
+            leitorMusica.Volume = 0.25f;
+
+            saidaMusica = new WaveOutEvent();
+            saidaMusica.Init(leitorMusica);
+
+            // Quando a música chegar ao fim, volta ao início sem interromper o jogo.
+            saidaMusica.PlaybackStopped += (sender, e) =>
+            {
+                if (musicaTocando && leitorMusica != null && saidaMusica != null)
+                {
+                    leitorMusica.Position = 0;
+                    saidaMusica.Play();
+                }
+            };
+
+            musicaTocando = true;
+            saidaMusica.Play();
+        }
+
+        private void PararMusica()
+        {
+            musicaTocando = false;
+
+            if (saidaMusica != null)
+            {
+                saidaMusica.Stop();
+                saidaMusica.Dispose();
+                saidaMusica = null;
+            }
+
+            if (leitorMusica != null)
+            {
+                leitorMusica.Dispose();
+                leitorMusica = null;
+            }
+        }
+
+        private void TocarEfeito(string nomeArquivo)
+        {
+            // Libera o efeito anterior, caso ainda esteja tocando.
+            if (saidaEfeito != null)
+            {
+                saidaEfeito.Stop();
+                saidaEfeito.Dispose();
+                saidaEfeito = null;
+            }
+
+            if (leitorEfeito != null)
+            {
+                leitorEfeito.Dispose();
+                leitorEfeito = null;
+            }
+
+            leitorEfeito = new AudioFileReader(Path.Combine(pastaSons, nomeArquivo));
+            leitorEfeito.Volume = 0.40f;
+
+            saidaEfeito = new WaveOutEvent();
+            saidaEfeito.Init(leitorEfeito);
+            saidaEfeito.Play();
+        }
+
+        // =====================================
         // LIBERAR MEMÓRIA
         // =====================================
 
@@ -1388,6 +1457,15 @@ namespace Tortuguita_Saga
             barreira7Belo?.Dispose();
 
             playerSheet?.Dispose();
+
+            PararMusica();
+
+            saidaEfeito?.Stop();
+            saidaEfeito?.Dispose();
+            saidaEfeito = null;
+
+            leitorEfeito?.Dispose();
+            leitorEfeito = null;
 
             base.OnFormClosed(e);
         }
