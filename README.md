@@ -46,6 +46,7 @@ As principais ferramentas utilizadas foram:
 - **ChatGPT (OpenAI):** suporte no desenvolvimento e organização do código, identificação e resolução de erros, implementação de funcionalidades, elaboração da documentação e criação de elementos visuais.
 - **Claude (Anthropic):** auxílio na criação dos elementos gráficos do jogo, especialmente na produção da maior parte dos *sprites* utilizados nos personagens e cenários.
 
+
 ## 📸 Screenshots
 
 <table>
@@ -56,24 +57,32 @@ As principais ferramentas utilizadas foram:
       <sub>Menu principal</sub>
     </td>
     <td align="center">
-      <img src="Screenshots/TortuguitaSagaMapa.png" width="100%" alt="Mapa">
+      <img src="Screenshots/TortuguitaSagaMapa.png" width="100%" alt="Mapa do jogo">
       <br>
-      <sub>Exploração e quiz</sub>
+      <sub>Exploração do mapa</sub>
     </td>
   </tr>
   <tr>
+    <td align="center">
+      <img src="Screenshots/TortuguitaSagaQuestao.png" width="100%" alt="Questão do quiz">
+      <br>
+      <sub>Batalhas e desafios de conhecimento</sub>
+    </td>
     <td align="center">
       <img src="Screenshots/TortuguitaSagaVitoria.png" width="100%" alt="Tela de vitória">
       <br>
       <sub>Vitória e relatório da partida</sub>
     </td>
-    <td align="center">
-      <img src="Screenshots/TortuguitaSagaDerrota.png" width="100%" alt="Tela de derrota">
+  </tr>
+  <tr>
+    <td align="center" colspan="2">
+      <img src="Screenshots/TortuguitaSagaDerrota.png" width="70%" alt="Tela de derrota">
       <br>
-      <sub>Fim de Jogo</sub>
+      <sub>Game Over</sub>
     </td>
   </tr>
 </table>
+
 
 ## ▶️ Como executar
 
