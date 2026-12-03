@@ -18,7 +18,7 @@ O desenvolvimento do Tortuguita Saga contou com o apoio de ferramentas de Inteli
 
 ## ✨ Funcionalidades
 
-- Exploração de mapa com movimentação do personagem.
+- Progressão pelo mapa com deslocamento automático do personagem até os confrontos.
 - Sistema de batalhas baseado em perguntas e respostas.
 - Diferentes níveis de dificuldade.
 - Inimigos inspirados em produtos da Arcor:
@@ -43,7 +43,7 @@ A Inteligência Artificial teve um papel importante durante o desenvolvimento do
 
 As principais ferramentas utilizadas foram:
 
-- **ChatGPT (OpenAI):** auxílio no desenvolvimento e organização do código, identificação e resolução de erros, implementação de funcionalidades, elaboração da documentação e criação de elementos visuais.
+- **ChatGPT (OpenAI):** suporte no desenvolvimento e organização do código, identificação e resolução de erros, implementação de funcionalidades, elaboração da documentação e criação de elementos visuais.
 - **Claude (Anthropic):** auxílio na criação dos elementos gráficos do jogo, especialmente na produção da maior parte dos *sprites* utilizados nos personagens e cenários.
 
 ## 📸 Screenshots
@@ -56,7 +56,7 @@ As principais ferramentas utilizadas foram:
       <sub>Menu principal</sub>
     </td>
     <td align="center">
-      <img src="Screenshots/TortuguitaSagaMapa.png" width="100%" alt="Mapa e gameplay">
+      <img src="Screenshots/TortuguitaSagaMapa.png" width="100%" alt="Mapa">
       <br>
       <sub>Exploração e quiz</sub>
     </td>
@@ -70,16 +70,10 @@ As principais ferramentas utilizadas foram:
     <td align="center">
       <img src="Screenshots/TortuguitaSagaDerrota.png" width="100%" alt="Tela de derrota">
       <br>
-      <sub>Game Over</sub>
+      <sub>Fim de Jogo</sub>
     </td>
   </tr>
 </table>
-
-### Participação da equipe
-
-As ferramentas de IA foram utilizadas como apoio ao processo de desenvolvimento. A equipe ficou responsável pela definição das ideias, direcionamento das ferramentas, integração dos materiais, ajustes, testes e decisões tomadas ao longo do projeto.
-
-O objetivo foi utilizar a tecnologia como uma aliada no aprendizado e na construção do jogo, explorando diferentes possibilidades durante o desenvolvimento.
 
 ## ▶️ Como executar
 
