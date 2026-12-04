@@ -95,7 +95,7 @@ As principais ferramentas utilizadas foram:
 
 ## 👥 Equipe
 
-- **Gildo Souza Junior** - [GitHub](https://github.com/Gildo-007) | [Linkedin]()
+- **Gildo Souza Junior** - [GitHub](https://github.com/Gildo-007) | [Linkedin](https://www.linkedin.com/in/gildo-junior-ba298a1a2/)
 - **Kainan De Souza Alves** - [GitHub](https://github.com/KainanKS) | [Linkedin](https://www.linkedin.com/in/kainan-de-souza-alves/)
 - **Kauê Lima Cerqueira** - [GitHub](https://github.com/kaulimzk) | [Linkedin](https://www.linkedin.com/in/kau%C3%AA-lima-2b2388433/)
 - **Victor Hugo de Melo Ribeiro** - [GitHub](https://github.com/VictoorMelo) | [Linkedin](https://www.linkedin.com/in/victor-hugo-de-melo-ribeiro-2b2756375/)
